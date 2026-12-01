@@ -27,10 +27,8 @@ A curated collection of **Eggdrop IRC bot scripts**, **Linux security hardening 
 5. [Scanistry Security Suite](#scanistry-security-suite)
 6. [CipherPane Browser Security](#cipherpane-browser-security)
 7. [LiveWorld RPG](#liveworld-rpg)
-8. [Documentation](#documentation)
-9. [Release Checksums](#release-checksums)
-10. [Quick Start](#quick-start)
-11. [Operational Notes](#operational-notes)
+8. [Quick Start](#quick-start)
+9. [Operational Notes](#operational-notes)
 
 ---
 
@@ -38,12 +36,11 @@ A curated collection of **Eggdrop IRC bot scripts**, **Linux security hardening 
 
 | Area | Contents | Purpose |
 | --- | --- | --- |
-| `scripts/` | Eggdrop Tcl scripts, data files, cron helpers | IRC bot automation, protection, utilities, and games |
-| `scripts/duck_hunt/` | Duck Hunt config, databases, language packs, HTML tables | Supporting assets for `Duck_Hunt.tcl` |
+| `tcl/` | Eggdrop Tcl scripts, data files, cron helpers | IRC bot automation, protection, utilities, and games |
+| `tcl/duck_hunt/` | Duck Hunt config, databases, language packs, HTML tables | Supporting assets for `Duck_Hunt.tcl` |
 | `scanistry/` | Debian package, source tarball, patch, sysctl profiles, guides | Host security daemon and system hardening |
 | `cipherpane/` | Chrome and Firefox extension zips, source zip, security audit, install guide, checksums | Browser-layer malware, phishing, and tracker protection |
 | `liveworld/` | Debian package, source tarball, player guide | Offline isometric fantasy RPG |
-| Repository root | Validation script, NetBots archives, additional guides | Environment checks and legacy bot packs |
 
 ---
 
@@ -448,29 +445,6 @@ sudo apt install ./liveworld-rpg_1.0.36_all.deb
 ```
 
 The full version history is installed to `/usr/share/doc/liveworld-rpg/changelog`.
-
----
-
-## Documentation
-
-| File | Topic |
-| --- | --- |
-| `Eggdrop_Script_Requirements.docx` | Tcl packages and external programs required by the core Eggdrop scripts. |
-| `eggdrop_trixie_packages.docx` | Package requirements and setup for running the script set on Debian 13 (Trixie). |
-| `eggdrop-tcl-dependencies.docx` | Tcl dependency reference across Debian/Ubuntu, openSUSE Leap, and FreeBSD/GhostBSD. |
-| `Scanistry-Installation-Guide-5_0-26.docx` | Installation and setup for Scanistry 5.0-26. |
-| `Scanistry-Ignores-and-Blocks.docx` | Managing Scanistry's ignore and block policy. |
-| `Scanistry-Domain-Count-Fix.docx` | Fix for the Scanistry domain-count display. |
-| `Scanistry-tracookiepixel-alert.docx` | Analysis of the tracking-cookie/pixel alert. |
-| `Suricata_Alert_Review.docx` | Reviewing and triaging Suricata alerts. |
-| `ClamAV-upgrade-trixie.docx` | Upgrading ClamAV on Debian 13 (Trixie). |
-| `ClamAV-upgrade-homebox.docx` | Upgrading ClamAV on the home server. |
-| `AI_Network_Defense_Guide.docx` | AI-assisted network defense strategies. |
-| `LiveWorld-RPG-Guide.docx` | LiveWorld RPG player guide. |
-| `CipherPane_Install_and_Config_v2_6_0.docx` | Installation and configuration for CipherPane 2.6.0. |
-| `SECURITY_AUDIT_v2.6.0.txt` | CipherPane 2.6.0 hardening audit. |
-| `duck_hunt/documentation.txt` | Duck Hunt setup and usage. |
-| `scripts/CONTENTS` | Index of the stock Eggdrop example scripts. |
 
 ---
 
