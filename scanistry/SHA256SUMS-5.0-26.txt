@@ -1,0 +1,2 @@
+00016803711c9bfbd686bf1e97188590142dffd695226e0cc746b036b29e6ad0  scanistry_5.0-26_amd64.deb
+b63a1dab7088a7dfa64d201c4d1d50964adcd64c7ab4e67bee22efe9035fb23d  scanistry-5.0-26-source.tar.gz
