@@ -474,22 +474,6 @@ The full version history is installed to `/usr/share/doc/liveworld-rpg/changelog
 
 ---
 
-## Release Checksums
-
-Verify downloads with `sha256sum -c <file>` before installing.
-
-| Artifact | SHA-256 |
-| --- | --- |
-| `scanistry_5.0-26_amd64.deb` | `00016803711c9bfbd686bf1e97188590142dffd695226e0cc746b036b29e6ad0` |
-| `scanistry-5.0-26-source.tar.gz` | `b63a1dab7088a7dfa64d201c4d1d50964adcd64c7ab4e67bee22efe9035fb23d` |
-| `CipherPane_v2.6.0_chrome.zip` | `1bf55eee8774dc21cb44e5c736154cc335d767aaf47d102f351845704f43c488` |
-| `CipherPane_v2.6.0_firefox.zip` | `7d94f388b3421f3082e8b73bbe772450de313b897aef557a538bb7a7af33d402` |
-| `CipherPane_v2.6.0_source.zip` | `4017665f417bd69ce2be80597e5aa8fff2a5869eef289242a43f749d70441c3d` |
-| `liveworld-rpg_1.0.36_all.deb` | `6aedf16413814ec99a274655316f7be934e671feed916234ebe296226c823687` |
-| `liveworld-rpg-1.0.36-source.tar.gz` | `44c2bde6ed511229a65e1263d9bc50fcae7dbb273b0379d50cc899a400ac4220` |
-
----
-
 ## Quick Start
 
 1. Install the Eggdrop packages listed in [Installing Eggdrop on Debian 13](#installing-eggdrop-on-debian-13-trixie) and verify the Tcl packages load.
