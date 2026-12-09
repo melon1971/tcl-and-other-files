@@ -1,0 +1,627 @@
+# =====================================================================
+#  dalnet_help.db  --  local help database for dalnet.tcl
+# ---------------------------------------------------------------------
+#  the bot reads its answers from this file. it does not message the
+#  real nickserv / chanserv / memoserv to get them.
+#
+#  format
+#    * lines whose first non-space character is  #  are comments (ignored).
+#    * a line that is exactly  [service]         starts the overview for
+#      that service   (shown by  !nshelp / !cshelp / !mshelp  alone).
+#    * a line that is exactly  [service command] starts the help for one
+#      command         (shown by  !nshelp <command>, etc.).
+#      multi-word topics work too, e.g.  [nickserv set noop].
+#    * every line after a header, up to the next header, is that entry's
+#      body and is sent one irc line at a time. blank body lines are
+#      skipped when sending.
+#
+#  services recognised: nickserv  chanserv  memoserv
+#
+#  addressing (important)
+#    message services by their full address to avoid spoofed fakes:
+#        /msg nickserv@services.dal.net <command>
+#        /msg chanserv@services.dal.net <command>
+#        /msg memoserv@services.dal.net <command>
+#    the short forms  /nickserv /chanserv /memoserv  (or /ns /cs /ms)
+#    also work in most clients. channel and user modes use /mode.
+#
+#  edit freely. to apply changes without restarting the bot, an op can
+#  type   !reloadhelp   in a channel (or  .rehash  the whole bot).
+#
+#  sources these entries were written from (reworded, not copied):
+#    https://docs.dal.net/docs/chanserv.html
+#    https://dalnethd.org/chanserv-set-commands/
+#    https://dalnethd.org/nickserv-commands/
+#    https://dalnethd.org/nickserv-set-commands/
+#    https://dalnethd.org/memoserv-commands/
+# =====================================================================
+
+
+# =====================================================================
+#  top-level menu  (!dalhelp)
+# =====================================================================
+
+[DALHELP]
+dalnet services help bot
+NICKSERV: (nicknames): !nshelp   -> full command list
+CHANSERV: (channels):  !cshelp   -> full command list
+MEMOSERV: (memos):     !mshelp   -> full command list
+for one command, add its name:  !nshelp register   !cshelp set mlock   !mshelp send
+multi-word topics and any capitalization work fine.
+
+# =====================================================================
+#  nickserv
+# =====================================================================
+
+[NICKSERV]
+NICKSERV: protects and manages registered nicknames.
+COMMANDS: register identify drop ghost recover release info acc access sendpass auth set
+SET OPTIONS: email enforce mailblock nomemo noop passwd showemail url
+TYPE: !nshelp <command>  for details (e.g. !nshelp register  or  !nshelp set noop).
+REFERENCE: !nshelp modes  (user modes / umodes)
+FULL DOCS: https://docs.dal.net/docs/nickserv.html
+
+[NICKSERV REGISTER]
+REGISTER - register the nick you are using right now.
+SYNTAX: /msg nickserv@services.dal.net register <password> <email>
+an auth code is emailed to you; paste it back on irc or the web system to finish. passwords are case-sensitive.
+EXAMPLE: /msg nickserv@services.dal.net register s3cret me@example.com
+
+[NICKSERV IDENTIFY]
+IDENTIFY - log in to a registered nick with its password.
+SYNTAX: /msg nickserv@services.dal.net identify [nick] <password>
+leave out the nick to identify for the one you are on. case-sensitive.
+EXAMPLE: /msg nickserv@services.dal.net identify s3cret
+
+[NICKSERV DROP]
+DROP - unregister a nick (you must identify to it first).
+SYNTAX: /msg nickserv@services.dal.net drop <nick>
+an auth code is emailed; confirm with:  /msg nickserv@services.dal.net auth <nick> <code>
+once dropped, anyone may register the nick.
+EXAMPLE: /msg nickserv@services.dal.net drop fred
+
+[NICKSERV GHOST]
+GHOST - disconnect a leftover "ghost" session still holding your nick.
+SYNTAX: /msg nickserv@services.dal.net ghost <nick> [password]
+no password needed if your current address is on the nick's access list.
+EXAMPLE: /msg nickserv@services.dal.net ghost fred s3cret
+
+[NICKSERV RECOVER]
+RECOVER - reclaim your nick when someone else is using it.
+SYNTAX: /msg nickserv@services.dal.net recover <nick> [password]
+follow with release if you want it back before the hold times out.
+EXAMPLE: /msg nickserv@services.dal.net recover fred s3cret
+
+[NICKSERV RELEASE]
+RELEASE - free a held nick before the enforcer timeout (60s) expires.
+SYNTAX: /msg nickserv@services.dal.net release <nick> [password]
+EXAMPLE: /msg nickserv@services.dal.net release fred s3cret
+
+[NICKSERV INFO]
+INFO - show details about a registered nick (last seen, registered date, and more).
+SYNTAX: /msg nickserv@services.dal.net info <nick>
+EXAMPLE: /msg nickserv@services.dal.net info fred
+
+[NICKSERV ACC]
+ACC - show a nick's identify status.
+SYNTAX: /msg nickserv@services.dal.net acc [nick]
+0 = not registered/offline, 1 = not identified, 2 = matches an access entry, 3 = identified with password.
+omit the nick to check your own. example: /msg nickserv@services.dal.net acc fred
+
+[NICKSERV ACCESS]
+ACCESS - manage the ident@host list that may use your nick without the password.
+SYNTAX: /msg nickserv@services.dal.net access add|del|list|wipe [ident@host]
+EXAMPLE: /msg nickserv@services.dal.net access add john@host.com
+
+[NICKSERV SENDPASS]
+SENDPASS - email an auth code that resets a nick to a new random password.
+SYNTAX: /msg nickserv@services.dal.net sendpass <nick> <email>
+the email must match the one on file. confirm the code with auth to receive the new password. blocked if set mailblock is on; treat it as a backup only.
+EXAMPLE: /msg nickserv@services.dal.net sendpass fred me@example.com
+
+[NICKSERV AUTH]
+AUTH - confirm an emailed authorization code (used by drop, sendpass, and set email/passwd/mailblock).
+SYNTAX: /msg nickserv@services.dal.net auth <nick> <authcode>
+the code is sent to your registered email and is valid for 72 hours.
+EXAMPLE: /msg nickserv@services.dal.net auth fred 13151683216
+
+[NICKSERV SET]
+SET - change nickname options. type  !nshelp set <option>  for each one.
+options: email enforce mailblock nomemo noop passwd showemail url
+EXAMPLE: /msg nickserv@services.dal.net set noop on
+
+[NICKSERV SET EMAIL]
+SET EMAIL - change the email on file (two-step, confirmed by email).
+SYNTAX: /msg nickserv@services.dal.net set email <password> <newemail>
+the old address gets an abort window; the new address must confirm.
+EXAMPLE: /msg nickserv@services.dal.net set email s3cret me@example.com
+
+[NICKSERV SET ENFORCE]
+SET ENFORCE - if a guest uses your nick without identifying in 60s, they get renamed.
+this is now on by default and can no longer be turned off.
+
+[NICKSERV SET MAILBLOCK]
+SET MAILBLOCK - block sendpass email recovery for your nick.
+SYNTAX: /msg nickserv@services.dal.net set mailblock on|off
+warning: with it on you cannot email-recover a lost password.
+
+[NICKSERV SET NOMEMO]
+SET NOMEMO - refuse incoming memos.
+SYNTAX: /msg nickserv@services.dal.net set nomemo on|off
+
+[NICKSERV SET NOOP]
+SET NOOP - stop yourself from being added as aop/sop/manager on channels.
+SYNTAX: /msg nickserv@services.dal.net set noop on|off
+does not stop akick entries or being set as a channel successor. turn off briefly to be added.
+
+[NICKSERV SET PASSWD]
+SET PASSWD - change your nick password (identify first).
+SYNTAX: /msg nickserv@services.dal.net set passwd <oldpass> <newpass>
+an auth code is emailed that can roll the change back for 72 hours.
+
+[NICKSERV SET SHOWEMAIL]
+SET SHOWEMAIL - show or hide your email in NICKSERV info (off by default).
+SYNTAX: /msg nickserv@services.dal.net set showemail on|off
+
+[NICKSERV SET URL]
+SET URL - show a website address in your NICKSERV info.
+SYNTAX: /msg nickserv@services.dal.net set url <address>
+EXAMPLE: /msg nickserv@services.dal.net set url http://example.com
+
+
+[NICKSERV MODES]
+USER MODES (UMODES) - set on your own nick with:  /mode <yournick> +/-<mode(s)>
++C  only receive private messages from users who share a channel with you.
++H  mask your hostname (hidden host). on by default; can't be changed while in channels.
++i  invisible: harder to find via /who or /names unless someone knows your nick.
++P  set this (on) to disable dalnet's spam-filter protection. default off = you are protected.
++R  block private messages and ctcps to/from nicks not identified to a registered nick.
++s  receive generic server notices and oper-kill info (can be a flood).
++w  see wallops (network-wide ircop messages; rare nowadays).
++r  (services only) you are identified to a registered nick; adds a line to your /whois.
++S  (server only) you are connected over ssl/tls.
+EXAMPLE: /mode yournick +iR-w
+ircop-only umodes: !nshelp modes oper     full list: https://docs.dal.net/docs/modes.html
+
+[NICKSERV MODES OPER]
+irc-operator-only user modes (set on ircops; regular users cannot use these):
++o global irc operator    +O local irc operator    +a services admin (/samode)    +A server admin (can see +s/+p channels)
++b view oper chatops    +c server connect/disconnect notices    +d debug messages    +e server-stopped dcc transfers (dccallow)
++f flood alerts    +F bypass recvq throttling    +g view globops    +h "helpful": shown in /stats p    +I hide server in /whois
++j rejected-drone notices    +k server kill messages    +K u:lined kill notices    +m spambot / failed-target reports
++n server routing notices    +x / +X squelch / silent squelch (u:lined only)    +y see stats/links/admin requests
+full detail: https://docs.dal.net/docs/modes.html
+
+# =====================================================================
+#  chanserv
+# =====================================================================
+
+[CHANSERV]
+CHANSERV: registers and protects channels.
+COMMANDS: register identify drop sendpass sendauth manager sop aop hop vop akick op deop voice devoice halfop dehalfop invite unban why acc count listops info mkick mdeop successor xflag set
+SET OPTIONS: desc founder ident keeptopic leaveops mailblock memo mlock opguard passwd private restrict successor topiclock url verbose voiceguard webpasswd
+TYPE: !cshelp <command>  for details (e.g. !cshelp register  or  !cshelp set mlock).
+REFERENCE: !cshelp modes  (channel modes)  |  !cshelp xflag  (anti-flood flags; per option: !cshelp xflag <name>)
+FULL DOCS: https://docs.dal.net/docs/chanserv.html
+
+[CHANSERV REGISTER]
+REGISTER - register a channel you are opped in.
+SYNTAX: /msg chanserv@services.dal.net register <#channel> <password> <description>
+never share the channel password. dalnet will not help with takeovers if you did.
+EXAMPLE: /msg chanserv@services.dal.net register #mychan s3cret my channel.
+
+[CHANSERV IDENTIFY]
+IDENTIFY - identify as founder to unlock founder-only commands.
+SYNTAX: /msg chanserv@services.dal.net identify <#channel> <password>
+
+[CHANSERV DROP]
+DROP - unregister a channel (identify first). two-step, with a drop code.
+SYNTAX: /msg chanserv@services.dal.net drop <#channel> [dropcode]
+run it once to get the code, then run it again with the code. permanent and cannot be undone.
+
+[CHANSERV SENDPASS]
+SENDPASS - email an auth code that resets the channel to a new random password.
+SYNTAX: /msg chanserv@services.dal.net sendpass <#channel> <email>
+the founder nick must be identified. blocked if set mailblock is on.
+
+[CHANSERV SENDAUTH]
+SENDAUTH - re-send the successor's auth code after a founder nick has expired.
+SYNTAX: /msg chanserv@services.dal.net sendauth <#channel> s
+when a founder nick expires, MEMOSERV sends the successor an auth code to claim the channel within 10 days. if that memo was lost, the successor uses this to have it sent again.
+
+[CHANSERV MANAGER]
+MANAGER - add/remove/list channel managers (up to 5). founder only for add/del/wipe.
+SYNTAX: /msg chanserv@services.dal.net manager <#channel> add|del|list|xlist|wipe [nick] [reason]
+managers get near-full control except foundership and a few founder-only options.
+
+[CHANSERV SOP]
+SOP - manage superops. founder/manager add/del; aop+ may list. max 100. founder-only wipe.
+SYNTAX: /msg chanserv@services.dal.net sop <#channel> add|del|list|xlist|wipe [nick|mask] [reason]
+
+[CHANSERV AOP]
+AOP - manage autoops. sop/manager/founder add/del; aop+ may list. max 300. founder-only wipe.
+SYNTAX: /msg chanserv@services.dal.net aop <#channel> add|del|list|xlist|wipe [nick|mask] [reason]
+
+[CHANSERV HOP]
+HOP - manage halfops. max 300.
+SYNTAX: /msg chanserv@services.dal.net hop <#channel> add|del|list|xlist|wipe [nick|mask] [reason]
+hops can kick non-opped/voiced users and change the topic even with +t set.
+
+[CHANSERV VOP]
+VOP - manage autovoice users. max 300. founder/manager wipe.
+SYNTAX: /msg chanserv@services.dal.net vop <#channel> add|del|list|xlist|wipe [nick|mask] [reason]
+
+[CHANSERV AKICK]
+AKICK - manage the auto-kick list by nick, host, or *pattern*. founder-only wipe.
+SYNTAX: /msg chanserv@services.dal.net akick <#channel> add|del|list|xlist|wipe [nick|mask] [reason]
+
+[CHANSERV OP]
+OP - op a nick without being in the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net op <#channel> <nick>
+you cannot op/deop someone with higher access than you.
+
+[CHANSERV DEOP]
+DEOP - deop a nick without being in the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net deop <#channel> <nick>
+you cannot deop someone with higher access than you.
+
+[CHANSERV VOICE]
+VOICE - voice a nick in the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net voice <#channel> <nick>
+blocked by voiceguard if the target has no vop access.
+
+[CHANSERV DEVOICE]
+DEVOICE - devoice a nick in the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net devoice <#channel> <nick>
+
+[CHANSERV HALFOP]
+HALFOP - halfop a nick in the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net halfop <#channel> <nick>
+
+[CHANSERV DEHALFOP]
+DEHALFOP - remove halfop from a nick (aop+).
+SYNTAX: /msg chanserv@services.dal.net dehalfop <#channel> <nick>
+
+[CHANSERV INVITE]
+INVITE - have CHANSERV invite you into a +r/+o/+i/+l/+k/+b channel (vop+).
+SYNTAX: /msg chanserv@services.dal.net invite <#channel>
+disabled when the channel is set private on.
+
+[CHANSERV SUCCESSOR]
+SUCCESSOR - remove yourself as the successor of a channel.
+SYNTAX: /msg chanserv@services.dal.net successor <#channel> del
+you must be using, and identified to, the nick listed as successor. (the founder assigns a successor with set successor.)
+EXAMPLE: /msg chanserv@services.dal.net successor #mychan del
+
+[CHANSERV UNBAN]
+UNBAN - remove bans that match you (or others, with access).
+SYNTAX: /msg chanserv@services.dal.net unban <#channel> [nick|*|nick!user@host]
+no target clears bans matching you. aops may target a user/host; sops may use * to clear all.
+
+[CHANSERV WHY]
+WHY - explain why a nick has ops/access, and through which nick.
+SYNTAX: /msg chanserv@services.dal.net why <#channel> <nick>   (aop+)
+
+[CHANSERV ACC]
+ACC / ACCESS - show a nick's numeric access level on the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net acc <#channel> [nick]
+levels: 5 vop, 8 hop, 10 aop, 20 sop, 30 manager, 40/50/60 founder; -1 akicked, -2 frozen/closed.
+
+[CHANSERV ACCESS]
+ACCESS / ACC - show a nick's numeric access level on the channel (aop+).
+SYNTAX: /msg chanserv@services.dal.net access <#channel> [nick]
+levels: 5 vop, 8 hop, 10 aop, 20 sop, 30 manager, 40/50/60 founder; -1 akicked, -2 frozen/closed.
+
+[CHANSERV COUNT]
+COUNT - show how many vop/hop/aop/sop/manager/akick entries the channel has.
+SYNTAX: /msg chanserv@services.dal.net count <#channel>
+
+[CHANSERV LISTOPS]
+LISTOPS - list the founder, managers, sops, aops, vops and hops (aop+).
+SYNTAX: /msg chanserv@services.dal.net listops <#channel>
+
+[CHANSERV INFO]
+INFO - show channel settings, topic, mode lock, registered and last-op dates, etc.
+SYNTAX: /msg chanserv@services.dal.net info <#channel>
+
+[CHANSERV MKICK]
+MKICK - mass-kick and lock down a channel (evacuate it). sop/manager/founder only.
+SYNTAX: /msg chanserv@services.dal.net mkick <#channel>
+limited to once per hour; use only in a takeover. you cannot invite/unban back in afterward.
+
+[CHANSERV MDEOP]
+MDEOP - mass-deop everyone at or below your own access level.
+SYNTAX: /msg chanserv@services.dal.net mdeop <#channel>
+
+[CHANSERV XFLAG]
+XFLAG - view or set extended channel flags that block floods and drones (aop+ to view; manager/founder to set).
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> [option:value ...]
+no options lists the channel's current flags. use recommended for a solid anti-flood preset, or default to reset every flag to off/0.
+options: join_connect_time talk_connect_time talk_join_time no_notice no_ctcp no_part_msg no_quit_msg no_nick_change no_utf8 no_vpns no_shells exempt_opped exempt_voiced exempt_identd exempt_registered exempt_invites exempt_webirc automsg hide_mode_lists user_verbose recommended default
+per-option help: !cshelp xflag <option>   e.g. !cshelp xflag no_notice
+EXAMPLE: /msg chanserv@services.dal.net xflag #mychan join_connect_time:10 no_notice:on
+full list: https://docs.dal.net/docs/chanflags.html
+
+[CHANSERV FLAGS]
+FLAGS - on dalnet, "channel flags" means the extended flags set with xflag (anti-flood / anti-drone protection).
+there is no separate flags command; use xflag to view or change them.
+see: !cshelp xflag
+full list: https://docs.dal.net/docs/chanflags.html
+
+[CHANSERV SET]
+SET - change channel options. type  !cshelp set <option>  for each one.
+options: desc founder ident keeptopic leaveops mailblock memo mlock opguard passwd private restrict successor topiclock url verbose voiceguard webpasswd
+(m) = manager or founder, (f) = founder only. you must be identified to the channel.
+
+[CHANSERV SET DESC]
+SET DESC (M) - change the channel description shown in info.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> desc <text>
+
+[CHANSERV SET FOUNDER]
+SET FOUNDER (F) - make yourself founder after identifying with the channel password.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> founder
+your nick must be registered.
+
+[CHANSERV SET IDENT]
+SET IDENT (M) - require aops/sops to identify to their nick before CHANSERV ops them.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> ident on|off
+
+[CHANSERV SET KEEPTOPIC]
+SET KEEPTOPIC (M) - restore the last topic when the channel refills after emptying.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> keeptopic on|off
+
+[CHANSERV SET LEAVEOPS]
+SET LEAVEOPS (M) - let the first user into an empty channel keep ops.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> leaveops on|off
+cancelled while opguard is on. leaving this off is recommended for security.
+
+[CHANSERV SET MAILBLOCK]
+SET MAILBLOCK (F) - block sendpass password recovery for the channel.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> mailblock on|off
+warning: with it on you lose email password recovery for the channel.
+
+[CHANSERV SET MEMO]
+SET MEMO (M) - choose who may send channel-wide memos.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> memo none|hop|aop|sop|manager|founder
+managers can set this unless it is currently locked to founder.
+
+[CHANSERV SET MLOCK]
+SET MLOCK (M) - lock channel modes so they persist and disallowed modes can't be set.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> mlock <modes>
+EXAMPLE: /msg chanserv@services.dal.net set #mychan mlock +nt-si
+
+[CHANSERV SET OPGUARD]
+SET OPGUARD (M) - only founder/manager/sop/aop may hold ops; anyone else is deopped.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> opguard on|off
+
+[CHANSERV SET PASSWD]
+SET PASSWD (F) - change the channel password (identify first).
+SYNTAX: /msg chanserv@services.dal.net set <#channel> passwd <oldpass> <newpass>
+
+[CHANSERV SET PRIVATE]
+SET PRIVATE (M) - hide channel info and disable the invite command.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> private on|off
+
+[CHANSERV SET RESTRICT]
+SET RESTRICT (M) - only access-list users may join; anyone else is kick-banned.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> restrict on|off
+
+[CHANSERV SET SUCCESSOR]
+SET SUCCESSOR (F) - set or clear who inherits the channel if the founder nick expires.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> successor <nick>
+use a hyphen ( - ) or no nick to clear the successor.
+
+[CHANSERV SET TOPICLOCK]
+SET TOPICLOCK (M) - choose who may change the topic. also enables keeptopic.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> topiclock founder|manager|sop|off
+managers can set this unless it is currently locked to founder.
+
+[CHANSERV SET URL]
+SET URL (M) - show a website address in channel info.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> url <address>
+leave the address off to remove it.
+
+[CHANSERV SET VERBOSE]
+SET VERBOSE (M) - announce valid access-list changes made by sops/aops to the ops.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> verbose on|off
+info, identify and set passwd are never announced.
+
+[CHANSERV SET VOICEGUARD]
+SET VOICEGUARD (M) - only vop users may be voiced; anyone else is devoiced.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> voiceguard on|off
+
+[CHANSERV SET WEBPASSWD]
+SET WEBPASSWD (M) - set a separate password for channels.dal.net web access.
+SYNTAX: /msg chanserv@services.dal.net set <#channel> webpasswd <password>
+lets you delegate web access without handing out the channel password.
+
+
+# ---------------------------------------------------------------------
+#  channel modes  (/mode) and xflag anti-flood flags (per option)
+# ---------------------------------------------------------------------
+
+[CHANSERV MODES]
+CHANNEL MODES - set by ops with  /mode #channel +/-<modes> [params]  (combine up to 6 per command).
++o <nick>  give / take channel operator status (@).
++h <nick>  give / take half-operator (%): can kick non-ops/voiced and change topic.
++v <nick>  give / take voice (+): may talk when the channel is +m.
++b <mask>  ban a nick/host (also suppresses their part message).
++e <mask>  ban exception: matching hosts bypass a +b (does not override akicks).
++I <mask>  invite exception: matching hosts may join a +i or +R channel.
++i  invite only: users need an /invite or a matching +I entry.
++k <key>  set a channel key (password) required to join.
++l <n>  limit the channel to n users.
++m  moderated: only ops (@) and voiced (+) users may talk.
++M  only nicks identified to a registered nick (umode +r) may talk.
++n  no messages from users who are not in the channel.
++p  private: hidden from /list but visible in /whois.
++s  secret: hidden from /list and /whois unless you are on it.
++t  only ops/half-ops may change the topic.
++c  colourless: block messages containing colour or control codes.
++j <n:s>  join throttle: allow n joins per s seconds (n >= 2).
++R  registered nicks only (umode +r) may join.
++S  ssl users only (umode +s) may join.
++O  irc-operators only (settable by an ircop).
++A  auditorium: hides non-ops/voiced; set by services only.
++P  spam-filter toggle (default off = protected). see kb 411.
++L  reserved / not currently used on dalnet.
+full detail: https://docs.dal.net/docs/modes.html
+
+[CHANSERV XFLAG JOIN_CONNECT_TIME]
+XFLAG JOIN_CONNECT_TIME - seconds a user must be connected to dalnet before they can join the channel.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> join_connect_time:<seconds>
+EXAMPLE: /msg chanserv@services.dal.net xflag #mychan join_connect_time:30   (0 = off; 0-2592000)
+
+[CHANSERV XFLAG TALK_CONNECT_TIME]
+XFLAG TALK_CONNECT_TIME - seconds a user must be connected to dalnet before they can talk in the channel.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> talk_connect_time:<seconds>
+EXAMPLE: /msg chanserv@services.dal.net xflag #mychan talk_connect_time:30   (0 = off)
+
+[CHANSERV XFLAG TALK_JOIN_TIME]
+XFLAG TALK_JOIN_TIME - seconds a user must be on the channel before they can talk (join mute).
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> talk_join_time:<seconds>
+EXAMPLE: /msg chanserv@services.dal.net xflag #mychan talk_join_time:15   (0 = off)
+
+[CHANSERV XFLAG NO_NOTICE]
+XFLAG NO_NOTICE - block notices sent to the channel.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_notice:on|off
+
+[CHANSERV XFLAG NO_CTCP]
+XFLAG NO_CTCP - block ctcps to the channel (also blocks channel /me actions).
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_ctcp:on|off
+
+[CHANSERV XFLAG NO_PART_MSG]
+XFLAG NO_PART_MSG - hide part messages from users leaving the channel.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_part_msg:on|off
+
+[CHANSERV XFLAG NO_QUIT_MSG]
+XFLAG NO_QUIT_MSG - hide quit messages from users quitting irc.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_quit_msg:on|off
+
+[CHANSERV XFLAG NO_NICK_CHANGE]
+XFLAG NO_NICK_CHANGE - stop users from changing their nick while on the channel.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_nick_change:on|off
+
+[CHANSERV XFLAG NO_UTF8]
+XFLAG NO_UTF8 - suppress messages containing utf-8 / non-ascii (e.g. arabic/hebrew) characters.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_utf8:on|off
+
+[CHANSERV XFLAG NO_VPNS]
+XFLAG NO_VPNS - block connections from known public vpn services.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_vpns:on|off
+
+[CHANSERV XFLAG NO_SHELLS]
+XFLAG NO_SHELLS - block connections from known shell providers.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> no_shells:on|off
+
+[CHANSERV XFLAG EXEMPT_OPPED]
+XFLAG EXEMPT_OPPED - exempt opped users from the channel's xflag restrictions.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> exempt_opped:on|off
+
+[CHANSERV XFLAG EXEMPT_VOICED]
+XFLAG EXEMPT_VOICED - exempt voiced users from the channel's xflag restrictions.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> exempt_voiced:on|off
+
+[CHANSERV XFLAG EXEMPT_IDENTD]
+XFLAG EXEMPT_IDENTD - exempt users who have ident from the channel's xflag restrictions.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> exempt_identd:on|off
+
+[CHANSERV XFLAG EXEMPT_REGISTERED]
+XFLAG EXEMPT_REGISTERED - exempt registered/identified nicks (umode +r) from xflag restrictions.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> exempt_registered:on|off
+
+[CHANSERV XFLAG EXEMPT_INVITES]
+XFLAG EXEMPT_INVITES - exempt invited users (chanmode +i) from xflag restrictions.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> exempt_invites:on|off
+
+[CHANSERV XFLAG EXEMPT_WEBIRC]
+XFLAG EXEMPT_WEBIRC - exempt users connecting via webirc from xflag restrictions.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> exempt_webirc:on|off
+
+[CHANSERV XFLAG AUTOMSG]
+XFLAG AUTOMSG - send joining users a preset notice that the channel is protected and they may need to wait.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> automsg:on|off
+
+[CHANSERV XFLAG HIDE_MODE_LISTS]
+XFLAG HIDE_MODE_LISTS - hide the +b / +e / +i lists from non-ops.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> hide_mode_lists:on|off
+
+[CHANSERV XFLAG USER_VERBOSE]
+XFLAG USER_VERBOSE - relay failed commands/joins to #channel-relay.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> user_verbose:on|off
+
+[CHANSERV XFLAG RECOMMENDED]
+XFLAG RECOMMENDED - apply dalnet's recommended anti-flood preset in one command.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> recommended
+enables no_notice, no_ctcp, no_part_msg, no_quit_msg, exempt_opped/voiced/registered/invites, hide_mode_lists, automsg and talk_join_time:30. tweak individual options afterward.
+
+[CHANSERV XFLAG DEFAULT]
+XFLAG DEFAULT - reset every extended flag back to off / 0.
+SYNTAX: /msg chanserv@services.dal.net xflag <#channel> default
+
+# =====================================================================
+#  memoserv
+# =====================================================================
+
+[MEMOSERV]
+MEMOSERV: lets registered users send and receive short messages (memos).
+COMMANDS: send sendsop sendchan list read del undel purge forward ignore news
+limits: 255 chars per memo, up to 50 stored per nick, memos expire after 30 days.
+TYPE: !mshelp <command>  for details (e.g. !mshelp send).
+FULL DOCS: https://docs.dal.net/docs/memoserv.html
+
+[MEMOSERV SEND]
+SEND - send a memo to a nick or to a registered channel you may memo.
+SYNTAX: /msg memoserv@services.dal.net send <nick|#channel> <message>
+EXAMPLE: /msg memoserv@services.dal.net send fred call me when you're on.
+
+[MEMOSERV SENDSOP]
+SENDSOP - send a memo to a channel's sops, managers and founder.
+SYNTAX: /msg memoserv@services.dal.net sendsop <#channel> <message>
+whether you can use it depends on the channel's memo setting.
+
+[MEMOSERV SENDCHAN]
+SENDCHAN - send a memo to a chosen access level of a channel's ops.
+SYNTAX: /msg memoserv@services.dal.net sendchan <#channel> hop|aop|sop|manager|founder|all[+] <message>
+a level alone memos just that level; add + to include that level and every one above it. all memos everyone on the lists. whether you can send depends on the channel's memo setting.
+EXAMPLE: /msg memoserv@services.dal.net sendchan #mychan sop+ ops meeting at 8pm.
+EXAMPLE: /msg memoserv@services.dal.net sendchan #mychan ops meeting at 8pm.
+
+[MEMOSERV LIST]
+LIST - list memos in your box, 20 at a time. a * marks new/unread memos.
+SYNTAX: /msg memoserv@services.dal.net list [start]
+EXAMPLE: /msg memoserv@services.dal.net list 21
+
+[MEMOSERV READ]
+READ - read memo(s) by number; separate several with commas, or use new.
+SYNTAX: /msg memoserv@services.dal.net read <num[,num...]|new>
+get the numbers from list. new shows the first 10 unread memos. example: /msg memoserv@services.dal.net read 2,4,5
+
+[MEMOSERV DEL]
+DEL - mark memo(s) as deleted. the keyword all deletes and purges everything.
+SYNTAX: /msg memoserv@services.dal.net del <num[,num...]|all>
+deleted memos show a 'd' in list until purged. example: /msg memoserv@services.dal.net del 1,2,5
+
+[MEMOSERV UNDEL]
+UNDEL - restore memos you marked deleted (but not ones already purged).
+SYNTAX: /msg memoserv@services.dal.net undel <num[,num...]>
+EXAMPLE: /msg memoserv@services.dal.net undel 1,2,3
+
+[MEMOSERV PURGE]
+PURGE - permanently remove all memos marked deleted. unrecoverable.
+SYNTAX: /msg memoserv@services.dal.net purge
+
+[MEMOSERV FORWARD]
+FORWARD - forward memos sent to this nick to another nick you own.
+SYNTAX: /msg memoserv@services.dal.net forward [nick <password> | -]
+no argument shows current status; a hyphen ( - ) turns forwarding off. both nicks must be registered.
+EXAMPLE: /msg memoserv@services.dal.net forward john j0hnpass
+
+[MEMOSERV IGNORE]
+IGNORE - block nicks or hostmasks from sending you memos.
+SYNTAX: /msg memoserv@services.dal.net ignore add|del|list|wipe [nick|mask]
+EXAMPLE: /msg memoserv@services.dal.net ignore add *!*@spam.host
+
+[MEMOSERV NEWS]
+NEWS - read the latest dalnet network and services news.
+SYNTAX: /msg memoserv@services.dal.net news
