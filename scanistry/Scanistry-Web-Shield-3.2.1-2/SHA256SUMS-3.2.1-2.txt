@@ -1,0 +1,9 @@
+1c1d6bf11551f8428043181449b4a92ff0e56368b00df9eb24607701f7aae61b  FIREFOX-UPLOAD.txt
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
+9e6b3c7d66e0d2e5c52d01dd90e490cfe0752960a6b5815095a8b8a33f30cce4  scanistry-web-shield-3.2.1-chrome.zip
+ba846592356f79e7cb10d3bfe70a86d5b2a07017d751eba4a756283c325f929a  scanistry-web-shield-3.2.1-firefox.xpi
+4d5cf31bf15df55ca3939a50e73ae860497da51aa84a668e3cfaf2420ac42ac8  scanistry-web-shield_3.2.1-2_all.deb
+44ebb06d34f702a704bf2310bd7c44454f1990fd6252b04ebfca58b03904fe71  source/scanistry-web-shield_3.2.1-2.debian.tar.xz
+8fb3b338cbc307a3f0c02fdddd3833a8969adfe4c360240fa5f990c6d4a63896  source/scanistry-web-shield_3.2.1-2.dsc
+3cfe93dafefe24d5409b06d872851ebb996be03572a8f1884d494d469ae9557c  source/scanistry-web-shield_3.2.1.orig.tar.xz
+fc0ff9d399afc765d9ff0e113734d172e903519ec938fc3be604752b9ad827b8  verify-release.sh

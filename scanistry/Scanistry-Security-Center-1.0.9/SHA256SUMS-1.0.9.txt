@@ -1,0 +1,7 @@
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
+ac5468faaad883c06754782ed49b2bbf33bba0272f1640b1cb602f6e10ba0448  RELEASE-NOTES.txt
+e1cd4559691a917b33e85fdb563d98cacb7688b4f3ea977f5bcda87a6c262653  scanistry-lite_1.0.9-1_all.deb
+99ef47b7ce13bf3eaae1030cd4f5d3ef34e9ddb30f8f913ca12622b5974762b6  source/scanistry-lite_1.0.9-1.debian.tar.xz
+22fcf8eadc2d3e357db83ab60558c9ad8f95daaae482c2296dd0873388fc43b5  source/scanistry-lite_1.0.9-1.dsc
+7f09b57d561cfbc62aed3c8b1d369ed56a5c0ff6611f98931d9460203f2a34cd  source/scanistry-lite_1.0.9.orig.tar.xz
+fc0ff9d399afc765d9ff0e113734d172e903519ec938fc3be604752b9ad827b8  verify-release.sh
