@@ -1,0 +1,1328 @@
+diff --git a/DEBIAN/control b/DEBIAN/control
+index 89afcb4..9983036 100644
+--- a/DEBIAN/control
++++ b/DEBIAN/control
+@@ -1,10 +1,10 @@
+ Package: scanistry
+-Version: 5.0-27
++Version: 5.0-28
+ Architecture: amd64
+ Maintainer: Scanistry Project <root@localhost>
+-Installed-Size: 1360
+-Depends: python3 (>= 3.10), passwd, ufw, aide, lynis, debsecan, rkhunter, clamav, clamav-daemon, clamav-freshclam, tshark, tcpdump, iproute2, procps, lsof, net-tools, apt, nftables, ca-certificates, pkexec | policykit-1, polkitd | policykit-1, sudo, unattended-upgrades, openssl, python3-pyqt6, python3-pyqt6.qtwebengine, rsyslog, xdg-utils, libnotify-bin, suricata, apparmor-utils, libcap2-bin
+-Recommends: suricata-update
++Installed-Size: 1392
++Depends: python3 (>= 3.10), adduser, passwd, ufw, aide, lynis, debsecan, rkhunter, clamav, clamav-daemon, clamav-freshclam, tshark, tcpdump, iproute2, procps, lsof, net-tools, apt, nftables, ca-certificates, pkexec | policykit-1, polkitd | policykit-1, sudo, unattended-upgrades, openssl, python3-pyqt6, python3-pyqt6.qtwebengine, rsyslog, xdg-utils, libnotify-bin, suricata, apparmor-utils, libcap2-bin
++Recommends: suricata-update, aide-common
+ Suggests: polkit-kde-agent-1 | lxqt-policykit | mate-polkit | xfce-polkit | lxpolkit | polkit-gnome | policykit-1-gnome | pantheon-agent-polkit, gnome-shell-extension-appindicator, xfce4-notifyd | notification-daemon | mako-notifier | dunst
+ Section: admin
+ Priority: optional
+diff --git a/DEBIAN/md5sums b/DEBIAN/md5sums
+index 1e4b695..95a884b 100644
+--- a/DEBIAN/md5sums
++++ b/DEBIAN/md5sums
+@@ -8,18 +8,19 @@ f3e2f9237f7c0be9c445c49e769a1797  etc/systemd/system/dailyaidecheck.service.d/sc
+ 17e04939f1bdd2a54df4f146717a05bc  etc/xdg/autostart/scanistry-tray.desktop
+ 5f49c9226a12d6a31452ac7301839ca1  lib/systemd/system/scanistry-broker.service
+ 0d06b78631c53d69ca596afe8a9493f9  lib/systemd/system/scanistry.service
+-e0f38ab079098edf81605e63fe58fabf  usr/bin/scanistryctl
+-453fcc3d0dc03e8c0c74f901dc6c01eb  usr/lib/scanistry/aide-accept-pending
++c3a5545f1278aac0d896b79527c0473b  usr/bin/scanistryctl
++41bf7f6434b2815a9ae91190c493a93e  usr/lib/scanistry/aide-accept-pending
+ 94bcc0c0cb66e2f1bb622211012d19a5  usr/lib/scanistry/aide-lock-run
+ 7c3647bd72ac0c2b785fa73890b2a676  usr/lib/scanistry/scanistry-apparmor
+-ed5c437338bf2eb91f7902992a30c008  usr/lib/scanistry/scanistry-broker-prep
+-583b19f81d5c1e05a7b40e229fee9a20  usr/lib/scanistry/scanistry-gui.py
++c72c380b073da7d2d8a3e98f3718e6e2  usr/lib/scanistry/scanistry-broker-prep
++4ba8e270688745bab56ddde39cadca8a  usr/lib/scanistry/scanistry-gui.py
+ 830dc032e98a6d51f8b6f604c93fded7  usr/lib/scanistry/scanistry-hosts
+-7fa8ff0ae2b40178849bbd1f4a07b375  usr/lib/scanistry/scanistry-quarantine
+-a4b5f9a991a84ac773fd0e50d09ea237  usr/lib/scanistry/scanistry-suricata-setup
+-b2d98509986ff364ada6340eb4190be4  usr/lib/scanistry/scanistry-tls
+-409b1704d607ac859edd1d9cffde1d6e  usr/lib/scanistry/scanistry-uninstall
+-a2879ef651b323a4b613610aa1fcfd60  usr/lib/scanistry/scanistry.py
++a7d13b99f26fd253cebe40c1c7028303  usr/lib/scanistry/scanistry-quarantine
++b1e4d40740d56db081b0eca4bf383646  usr/lib/scanistry/scanistry-state-dirs
++3e86b14904a30bbf8130af8d147c8ada  usr/lib/scanistry/scanistry-suricata-setup
++1931aada783faa0869ddb39297f531b1  usr/lib/scanistry/scanistry-tls
++562e5da6c1550af9207942682ff81463  usr/lib/scanistry/scanistry-uninstall
++a772f564c27921a6a9e3a9e1adadb10e  usr/lib/scanistry/scanistry.py
+ fe234a175ac3697a2c278b75f9c80e67  usr/lib/tmpfiles.d/scanistry-aide.conf
+ 2b86c34a3dc9c3203da0e7e546d8df90  usr/share/applications/scanistry.desktop
+ 1ea6e362e8a60cc27f72fac38fabe11a  usr/share/doc/scanistry/CHANGELOG-4.0.10
+@@ -86,6 +87,7 @@ b4051ac51f2b4ef8d59381fbe9d19cac  usr/share/doc/scanistry/CHANGELOG-5.0-15
+ 61b90f5414570831e7f1257e4641aad8  usr/share/doc/scanistry/CHANGELOG-5.0-25
+ 2919d1b699230e0ed6c485657f81fd98  usr/share/doc/scanistry/CHANGELOG-5.0-26
+ a75f1a7a5f2c59082b713539062078e4  usr/share/doc/scanistry/CHANGELOG-5.0-27
++8e86d442fdf10168da944f1059de6c42  usr/share/doc/scanistry/CHANGELOG-5.0-28
+ d35f0746556a2c556043012179fe9c6e  usr/share/doc/scanistry/CHANGELOG-5.0-3
+ dd9d7fe595af1d439b3d789283048069  usr/share/doc/scanistry/CHANGELOG-5.0-5
+ 2c0cfe0f050d0ee5a26b64be19d68411  usr/share/doc/scanistry/CHANGELOG-5.0-6
+@@ -93,7 +95,8 @@ dd9d7fe595af1d439b3d789283048069  usr/share/doc/scanistry/CHANGELOG-5.0-5
+ 587bf78785818130983130cad58b624d  usr/share/doc/scanistry/CHANGELOG-5.0-8
+ 5f5dd227740def0a332dbff9d3eb16a3  usr/share/doc/scanistry/CHANGELOG-5.0-9
+ 18463696330af3876043396c07ec230a  usr/share/doc/scanistry/README.Debian
+-0dac8ab04a633b49210ba1cc0fde97e8  usr/share/doc/scanistry/README.md
++1384d7e35d68e69e036cd46add8781e0  usr/share/doc/scanistry/README.md
++c9f976341c6865fcaf7a0c46df27235c  usr/share/doc/scanistry/changelog.Debian.gz
+ a2e82ec94fadf2c7bd9f06273fa3d32d  usr/share/doc/scanistry/copyright
+ 67b1969c599ebccbac8fa0e3ab2a9cce  usr/share/icons/hicolor/128x128/apps/scanistry-tray-alert.png
+ 42c418e927b4a30c4f0c5702fe1efa29  usr/share/icons/hicolor/128x128/apps/scanistry-tray.png
+diff --git a/DEBIAN/postinst b/DEBIAN/postinst
+index 1ac5de7..cc7d051 100755
+--- a/DEBIAN/postinst
++++ b/DEBIAN/postinst
+@@ -77,8 +77,9 @@ install -d -m 0750 -o root -g scanistry /etc/scanistry
+ # scanistry, which could otherwise rename a root directory inside it and put its
+ # own in its place.
+ install -d -m 0700 -o root -g root /var/lib/scanistry-broker /var/lib/scanistry-broker/quarantine /var/lib/scanistry-broker/work
+-install -d -m 0700 -o scanistry -g scanistry /var/lib/scanistry /var/lib/scanistry/reports /var/lib/scanistry/captures
+-install -d -m 0750 -o scanistry -g adm /var/log/scanistry
++# The unprivileged half's own folders, /var/lib/scanistry and /var/log/scanistry (5.0-28). Never install -d, chmod or
++# chown on a path inside them: the account can put a symbolic link there, and those commands follow it.
++/usr/lib/scanistry/scanistry-state-dirs
+ 
+ # Upgrade from 4.0.11-90 or older ONLY: move what is now root-only out of
+ # /var/lib/scanistry (regular files only, never through a symbolic link), and the
+@@ -102,7 +103,8 @@ done
+ fi
+ if [ -f /etc/scanistry/runtime-policy.json ] && [ ! -L /etc/scanistry/runtime-policy.json ]; then
+     if [ ! -e /var/lib/scanistry/runtime-policy.json ]; then
+-        mv /etc/scanistry/runtime-policy.json /var/lib/scanistry/runtime-policy.json
++        # -T: never into a folder of that name.
++        mv -T /etc/scanistry/runtime-policy.json /var/lib/scanistry/runtime-policy.json
+     else
+         rm -f /etc/scanistry/runtime-policy.json
+     fi
+@@ -115,7 +117,7 @@ rm -f /var/lib/scanistry/clamav-filelist-*.txt /var/lib/scanistry/clamav-batch-*
+ # so it keeps the original first-install picture. Informational: removal
+ # decisions are APT's own (autoremove), not this file's.
+ if [ -z "${2:-}" ] && [ ! -e /var/lib/scanistry-broker/installed-packages.json ]; then
+-    python3 - <<'MANIFEST' 2>/dev/null || true
++    python3 -I - <<'MANIFEST' 2>/dev/null || true
+ import json, os, re, subprocess, time
+ deps = []
+ try:
+@@ -193,7 +195,7 @@ fi
+ # out to be wrong) to the current default; anything an operator changed to
+ # some other value is left alone.
+ # ---------------------------------------------------------------------------
+-python3 - <<'PY2'
++python3 -I - <<'PY2'
+ import json, os, sys
+ p='/etc/scanistry/scanistry.conf'
+ try:
+@@ -255,7 +257,7 @@ systemctl daemon-reload || true
+ # ---------------------------------------------------------------------------
+ CLAMD_CONF=/etc/clamav/clamd.conf
+ if [ -f "$CLAMD_CONF" ] && [ ! -L "$CLAMD_CONF" ] && [ -f /var/lib/ucf/hashfile ]; then
+-    python3 - "$CLAMD_CONF" /var/lib/ucf/hashfile <<'PYCLAMD' || true
++    python3 -I - "$CLAMD_CONF" /var/lib/ucf/hashfile <<'PYCLAMD' || true
+ import sys, os, hashlib
+ conf, hashfile = sys.argv[1], sys.argv[2]
+ want = None
+@@ -445,14 +447,11 @@ if [ -f /etc/scanistry/scanistry.conf ] && [ ! -L /etc/scanistry/scanistry.conf
+ fi
+ # (scanistry-tls ensure, above, set the dashboard key to root:scanistry 0640.)
+ # /var/lib/scanistry: the unprivileged half's state (API token, sessions,
+-# incidents, reports, captures). chown -h and no -L: never through a link.
+-# -links 1: a file with a second hard link elsewhere is skipped, so a hard link the scanistry account planted
+-# here (only possible with fs.protected_hardlinks=0) can never hand it ownership of a file outside this directory.
+-find /var/lib/scanistry -xdev \( -type d -o \( -type f -links 1 \) \) -exec chown -h scanistry:scanistry {} + 2>/dev/null || true
+-chmod 0700 /var/lib/scanistry /var/lib/scanistry/reports /var/lib/scanistry/captures
++# incidents, reports, captures), and its log. Again, because the steps above may have
++# moved a file in as root.
++/usr/lib/scanistry/scanistry-state-dirs
+ chown -R root:root /var/lib/scanistry-broker
+ chmod 0700 /var/lib/scanistry-broker /var/lib/scanistry-broker/quarantine /var/lib/scanistry-broker/work
+-find /var/log/scanistry -maxdepth 1 -type f -name 'scanistry.log*' -exec chown -h scanistry:adm {} + 2>/dev/null || true
+ 
+ # enable+restart (not `enable --now`): on an upgrade the old daemon is already running, and
+ # `--now` would leave the previous version's code in memory until someone restarts it by hand.
+diff --git a/DEBIAN/postrm b/DEBIAN/postrm
+index a2f843c..237d2c7 100755
+--- a/DEBIAN/postrm
++++ b/DEBIAN/postrm
+@@ -47,7 +47,7 @@ case "${1:-}" in
+ esac
+ 
+ if [ "${1:-}" = purge ]; then
+-    rm -f /run/lock/scanistry-aide.lock
++    rm -f /run/lock/scanistry-aide.lock /run/scanistry-suricata-setup.lock /run/scanistry-port
+     if [ -f /etc/tmpfiles.d/scanistry-aide.conf ] && grep -q '^# Written by scanistry postinst' /etc/tmpfiles.d/scanistry-aide.conf; then
+         rm -f /etc/tmpfiles.d/scanistry-aide.conf
+     fi
+diff --git a/tests/README b/tests/README
+index 82c720d..09a591e 100644
+--- a/tests/README
++++ b/tests/README
+@@ -168,3 +168,10 @@ test_5027.py PATH/scanistry.py [PATH/scanistry-quarantine]
+     (during the ClamAV scan) makes the quarantine fail; the file the link leads to stays where it is. The validator part
+     needs no root; the helper part runs only as root (throwaway container or VM: it writes in the quarantine vault).
+     3 of its 5 checks fail on 5.0-26, which moved the file behind the link.
++
++test_5028.py PATH/scanistry.py
++    5.0-28: the ownership step of postinst on planted links, also while a folder is being swapped (needs root, or
++    "unshare -r --map-auto python3 -B tests/test_5028.py ..."; it only touches a temporary folder); clamscan in its own
++    unit; the request limit; approval for services Scanistry does not manage; a clock set back; a program named "aide";
++    names with a line break; Suricata's log rotation; the fallback firewall's approval; exit codes; captures without
++    packets; quarantine with too little space or an unwritable record; the dashboard port. 22 checks fail on 5.0-27.
+diff --git a/tests/test_5028.py b/tests/test_5028.py
+new file mode 100644
+index 0000000..1c254d8
+--- /dev/null
++++ b/tests/test_5028.py
+@@ -0,0 +1,187 @@
++#!/usr/bin/python3
++"""5.0-28 checks. No root needed for most; the ownership checks need a second id and run only as root
++(or under "unshare -r --map-auto"; they only touch a temporary folder).
++Usage: test_5028.py path/to/scanistry.py      (the other files are found next to it)"""
++import contextlib, io, json, os, re, shutil, stat, subprocess, sys, tempfile, threading, time, types
++os.environ['SCANISTRY_INPROCESS_BROKER'] = '1'
++PY = os.path.abspath(sys.argv[1]); LIB = os.path.dirname(PY); ROOT = os.path.normpath(os.path.join(LIB, '../../..'))
++F = []
++def check(name, ok):
++    print(('PASS  ' if ok else 'FAIL  ') + name)
++    if not ok: F.append(name)
++def read(p):
++    try:
++        with open(os.path.join(ROOT, p)) as f: return f.read()
++    except OSError: return ''
++TMP = os.path.realpath(tempfile.mkdtemp(prefix='sc28-'))
++os.chmod(TMP, 0o755)
++
++# ---- 1. postinst never follows a link in the service account's folders ----
++post = read('DEBIAN/postinst')
++code = '\n'.join(l for l in post.splitlines() if not l.lstrip().startswith('#'))
++check('postinst: no install/chmod/chown on a path inside /var/lib/scanistry or /var/log/scanistry',
++      bool(code) and not re.search(r'(?:install -d|chmod|chown)[^\n]*/var/(?:lib|log)/scanistry(?![-\w])', code))
++check('postinst: scanistry-state-dirs does it instead', code.count('/usr/lib/scanistry/scanistry-state-dirs') == 2)
++H = os.path.join(LIB, 'scanistry-state-dirs')
++if not os.path.isfile(H): check('scanistry-state-dirs exists', False)
++elif os.geteuid() != 0: print('SKIP  scanistry-state-dirs on planted links (needs root or unshare -r --map-auto)')
++else:
++    W, G, A = 1, 2, 4
++    st, lg, vic = (os.path.join(TMP, x) for x in ('state', 'log', 'etc'))
++    def own(p): s = os.lstat(p); return s.st_uid, s.st_gid, stat.S_IMODE(s.st_mode)
++    def go(): return subprocess.run([sys.executable, '-I', H, st, lg, str(W), str(G), str(A)], capture_output=True, text=True)
++    r = go()
++    check('fresh install: the folders are made with the right owner and mode', r.returncode == 0 and
++          own(st) == (W, G, 0o700) and own(st + '/reports') == (W, G, 0o700) and own(st + '/captures') == (W, G, 0o700) and own(lg) == (W, A, 0o750))
++    os.mkdir(vic, 0o755); open(vic + '/shadow', 'w').close(); os.chmod(vic + '/shadow', 0o640)
++    os.rmdir(st + '/reports'); os.symlink(vic, st + '/reports')
++    os.rmdir(st + '/captures'); open(st + '/captures', 'w').write('x')
++    os.symlink(vic + '/shadow', st + '/token'); os.link(vic + '/shadow', st + '/hard'); os.symlink(vic, st + '/sub')
++    os.symlink(vic + '/shadow', lg + '/scanistry.log'); open(lg + '/scanistry.log.1', 'w').close()
++    os.mkdir(st + '/d'); open(st + '/d/f', 'w').close(); os.mkfifo(st + '/fifo')
++    r = go()
++    check('a planted link is never followed: the folder and file behind it keep owner and mode',
++          r.returncode == 0 and own(vic) == (0, 0, 0o755) and own(vic + '/shadow') == (0, 0, 0o640))
++    check('the link is moved aside and a real folder put in its place', stat.S_ISDIR(os.lstat(st + '/reports').st_mode) and
++          stat.S_ISDIR(os.lstat(st + '/captures').st_mode) and sum('.not-a-folder-' in n for n in os.listdir(st)) == 2)
++    check('ordinary files and folders made by root are handed over', own(st + '/d/f')[:2] == (W, G) and own(st + '/d')[:2] == (W, G) and own(lg + '/scanistry.log.1')[:2] == (W, A))
++    # The same while someone keeps swapping a folder for a link.
++    stop = threading.Event()
++    def swap():
++        while not stop.is_set():
++            try:
++                os.rename(st + '/d', st + '/d2'); os.symlink(vic, st + '/d'); os.unlink(st + '/d'); os.rename(st + '/d2', st + '/d')
++            except OSError: pass
++    t = threading.Thread(target=swap); t.start()
++    for _ in range(60): go()
++    stop.set(); t.join()
++    check('a folder swapped for a link during 60 runs: still nothing outside is touched', own(vic) == (0, 0, 0o755) and own(vic + '/shadow') == (0, 0, 0o640))
++
++# ---- 2. scanistry.py ----
++m = types.ModuleType('scanistry_5028'); m.__file__ = PY; sys.argv = [PY]
++exec(compile(open(PY).read().replace('CFG=load_conf()', 'CFG=dict(DEFAULTS)', 1), PY, 'exec'), m.__dict__)
++LOGS = []
++m.log = lambda t, *a, **k: LOGS.append(str(t))
++from pathlib import Path
++
++got = []
++m._run_transient = lambda cmd, timeout, **k: (got.append((cmd, k)), (0, ''))[1]
++m.run = lambda cmd, *a, **k: (got.append((cmd, None)), (0, ''))[1]
++m._bv_clamscan_file('/home/x/f')
++check('clamscan before a quarantine runs in its own unit, not inside the broker', got and got[-1][0][0] == 'clamscan' and (got[-1][1] or {}).get('profile') == 'clamav')
++pk = json.dumps({'verb': 'job.apt_upgrade', 'args': {'packages': ['a' * 100 + ':amd64'] * 5000, 'phased': True}}).encode()
++check('broker: the largest allowed request fits, and 64 of the maximum stay far below the memory limit', len(pk) < m._BROKER_MAX_REQ and 64 * m._BROKER_MAX_REQ <= 128 << 20)
++
++m.CFG['allow_manual_service_control'] = True; m.run = lambda *a, **k: (0, 'cups.service')
++check('a service Scanistry does not manage: start, enable and restart wait for approval', all(m._gate_svc('cups.service', a) for a in ('start', 'enable', 'restart', 'stop', 'disable')))
++check("Scanistry's own services: start and restart do not", not any(m._gate_svc('clamav-daemon.service', a) for a in ('start', 'restart', 'enable')))
++m.CFG['allow_manual_service_control'] = False
++check('with manual control off it is refused at once, not parked', m._gate_svc('cups.service', 'start') is None)
++
++# the clock was set back
++m.JOURNALSTATE = Path(TMP) / 'j.json'; m.have = lambda t: True; asked = []
++def jr(cmd, *a, **k):
++    asked.append(cmd[cmd.index('--since') + 1])
++    return 0, json.dumps({'__REALTIME_TIMESTAMP': str(int((time.time() - 1) * 1e6)), '_TRANSPORT': 'syslog', '_COMM': 'sshd', '_UID': '0', 'MESSAGE': 'Failed password for root from 1.2.3.4 port 5 ssh2'})
++m.run = jr
++m.JOURNALSTATE.write_text(json.dumps({'ts': time.time() + 7200}))
++check('a stored time in the future (clock set back) does not stop login monitoring', len(m.journal_events()) == 1 and asked[-1] == '-2 minutes' and json.loads(m.JOURNALSTATE.read_text())['ts'] <= time.time())
++m.JOBRUNS = Path(TMP) / 'runs.json'; m.JOBRUNS.write_text(json.dumps({'aide': time.time() + 1e8, 'lynis': 5.0}))
++check('a job run dated in the future does not put the next one off', m._job_runs() == {'lynis': 5.0})
++
++# AIDE: a program that only calls itself aide
++if os.geteuid() != 0:
++    p = subprocess.Popen(['/usr/lib/aide', '30'], executable='/usr/bin/sleep')
++    time.sleep(.3)
++    check('another user\'s program named "aide" does not count as AIDE running', not any(l.split()[0] == str(p.pid) for l in m._aide_processes_running()))
++    p.kill(); p.wait()
++
++# ClamAV: clamscan must pass its own access() test, and a scan that read nothing is not a result
++m.pwd.getpwnam = lambda n: None
++check('clamscan runs with SecureBits=no-setuid-fixup, so it can read private folders', 'SecureBits=no-setuid-fixup' in m._clam_user_props())
++def clam(scanned_errors, n=7):
++    d = os.path.join(TMP, 'cl'); shutil.rmtree(d, ignore_errors=True); os.mkdir(d)
++    for i in range(n): open(f'{d}/{i}', 'w').write('x')
++    save = {k: m.__dict__[k] for k in ('BROKER_WORK', '_clamd_active', '_clamav_run_batch', 'have')}
++    m.BROKER_WORK = Path(TMP); m._clamd_active = lambda: False; m.have = lambda t: True; m.CFG['clamav_scan_paths'] = [d]
++    m._clamav_run_batch = lambda mode, files, *a: {'infected': [], 'found': 0, 'errors': scanned_errors, 'err_sample': [], 'have_summary': True, 'rc': 2}
++    try: return getattr(m._scan_clamav, '__wrapped__', m._scan_clamav)()
++    finally: m.__dict__.update(save)
++check('a ClamAV scan that could read nothing is an error, one that missed a file is not', clam(7)['status'] == 'error' and clam(1)['status'] == 'info')
++
++# ClamAV: names with a line break
++scan = os.path.join(TMP, 'scan'); os.makedirs(scan + '/a\nb'); open(scan + '/ok', 'w').write('x'); open(scan + '/ev\nil', 'w').write('x'); open(scan + '/a\nb/f', 'w').write('x')
++s = m._clamav_build_list([scan], TMP + '/list', 1 << 20)
++check('ClamAV: files whose name or folder has a line break are counted', s.get('odd_name') == 2 and s['listed'] == 1)
++
++# Suricata: alerts written just before a rotation
++eve = Path(TMP) / 'eve.json'; m.CFG['ids_eve_path'] = str(eve)
++al = lambda n: json.dumps({'timestamp': str(n), 'event_type': 'alert', 'pad': 'x' * 80, 'alert': {'signature_id': n, 'severity': 1}}) + '\n'
++ids = lambda: [a['signature_id'] for _r, a in m._ids_read_alerts()]
++eve.write_text(al(1)); first = ids()
++with open(eve, 'a') as f: f.write(al(2))
++second = ids()
++with open(eve, 'a') as f: f.write(al(3))
++os.rename(eve, str(eve) + '.1'); eve.write_text(al(4))
++third = ids()
++check('Suricata: alerts written between the last look and a log rotation are read', (first, second, third) == ([], [2], [3, 4]))
++with open(eve, 'a') as f: f.write(al(5))
++os.unlink(eve); fourth = ids(); none = ids(); eve.write_text(al(6))
++check('... also when the new file does not exist yet', (fourth, none, ids()) == ([5], [], [6]))
++
++# the fallback firewall, switched off while UFW is off
++calls = []
++m._fallback_present = lambda: True
++m.broker = lambda v, **k: (calls.append(v), (126, 'waiting for approval'))[1]
++m.CFG['fallback_firewall'] = False; m._FALLBACK.update(on=True)
++for _ in range(5): m.fallback_firewall_check()
++check('switching the fallback firewall off asks for approval once, not every minute', calls.count('fw.nft.fallback_remove') == 1)
++m._fallback_present = lambda: False; m.fallback_firewall_check()
++check('... and sees at once when it was approved', m._FALLBACK['on'] is False)
++
++# one-shot exit codes
++def rc(r):
++    if not hasattr(m, '_oneshot_done'): return None
++    with contextlib.redirect_stdout(io.StringIO()): return m._oneshot_done(r)
++check('scanistryctl: exit code 1 when a job did not run, 0 when it did, findings or not',
++      [rc(x) for x in ({'ok': False}, {'busy': True, 'results': []}, {'results': [{'status': 'error'}]}, {'results': [{'status': 'timeout'}]}, None)] == [1] * 5 and
++      [rc(x) for x in ({'ok': True}, {'results': [{'status': 'findings-or-error'}]}, {'results': [{'status': 'ok'}]})] == [0] * 3)
++
++# a capture made only of blocks without a packet
++import struct
++ng = struct.pack('<IIIHHqI', 0x0a0d0d0a, 28, 0x1a2b3c4d, 1, 0, -1, 28) + struct.pack('<III', 99, 12, 12) * 50000
++cap = os.path.join(TMP, 'c.pcapng'); open(cap, 'wb').write(ng); m._PCAP_MAX_BYTES = 10000
++check('a capture without packets obeys the size limit too', m._builtin_capture_summary(cap)[0]['bytes'] <= 10012)
++
++# ---- 3. quarantine helper ----
++q = types.ModuleType('quar'); exec(compile(open(os.path.join(LIB, 'scanistry-quarantine')).read(), 'scanistry-quarantine', 'exec'), q.__dict__)
++q.VAULT = os.path.join(TMP, 'vault'); home = os.path.join(TMP, 'home'); os.mkdir(home)
++def quar(fn, *a):
++    b = io.StringIO()
++    with contextlib.redirect_stdout(b):
++        try: fn(*a)
++        except SystemExit: pass
++        except Exception as e: return {'crash': repr(e)}
++    return json.loads(b.getvalue().splitlines()[-1])
++bad = home + '/bad'
++def fresh(): open(bad, 'w').write('virus')
++fresh(); r = quar(q.quarantine, bad, 'Sig')
++check('quarantine and restore still work', r.get('ok') and not os.path.exists(bad) and quar(q.restore, r['id'], False).get('ok') and open(bad).read() == 'virus' and os.listdir(q.VAULT) == [])
++with open(home + "/huge", "wb") as f: f.truncate(1 << 43)      # 8 TB, sparse
++lim = threading.Timer(20, lambda: os._exit(9)); lim.start()
++r = quar(q.quarantine, home + '/huge', 'Sig'); lim.cancel()
++check('a file larger than the free space is refused before anything is copied', r.get('ok') is False and 'free disk space' in r.get('error', '') and os.path.exists(home + '/huge') and os.listdir(q.VAULT) == [])
++q.json = types.SimpleNamespace(dumps=json.dumps, load=json.load, dump=lambda *a, **k: (_ for _ in ()).throw(OSError(28, 'No space left on device')))
++r = quar(q.quarantine, bad, 'Sig')
++check('a record that cannot be written: the original stays and nothing is left in the vault', r.get('ok') is False and open(bad).read() == 'virus' and os.listdir(q.VAULT) == [])
++
++# ---- 4. the rest ----
++def first_line(n):
++    with open(os.path.join(LIB, n), errors='replace') as f: return f.readline().strip()
++check("root's Python programs ignore PYTHON* variables and the user's own modules (-I)", all(first_line(n) == '#!/usr/bin/python3 -I' for n in
++      ('scanistry.py', 'scanistry-quarantine', 'scanistry-tls', 'scanistry-hosts', 'scanistry-suricata-setup', 'scanistry-uninstall', 'aide-accept-pending')))
++gui = read('usr/lib/scanistry/scanistry-gui.py')
++check('the desktop window uses the configured port', '/run/scanistry-port' in gui and '/run/scanistry-port' in read('usr/lib/scanistry/scanistry-broker-prep') and gui.count('8765') == 2)
++check('purge removes the two files in /run', '/run/scanistry-port' in read('DEBIAN/postrm') and '/run/scanistry-suricata-setup.lock' in read('DEBIAN/postrm'))
++shutil.rmtree(TMP, ignore_errors=True)
++print(f'\n{len(F)} failed' if F else '\nall passed'); sys.exit(1 if F else 0)
+diff --git a/usr/bin/scanistryctl b/usr/bin/scanistryctl
+index f1852f4..e693ab6 100755
+--- a/usr/bin/scanistryctl
++++ b/usr/bin/scanistryctl
+@@ -32,10 +32,11 @@ case "${1:-status}" in
+   # Replacing the AIDE baseline needs an administrator's approval (5.0-14): the job runs as scanistry and
+   # parks the request, and when this was started as root it asks straight away (sudo scanistryctl approve ID).
+   aide-accept|aide-reinitialize)
+-      out=$(/usr/lib/scanistry/scanistry.py "--$1")
++      rc=0; out=$(/usr/lib/scanistry/scanistry.py "--$1") || rc=$?
+       printf '%s\n' "$out"
+       aid=$(printf '%s\n' "$out" | sed -n 's/.*"approval_id": "\([0-9a-f]\{8\}\)".*/\1/p' | head -n 1)
+-      if [ -n "$aid" ] && [ "$(id -u)" = 0 ]; then echo; exec /usr/lib/scanistry/scanistry.py --approve "$aid"; fi ;;
++      if [ -n "$aid" ] && [ "$(id -u)" = 0 ]; then echo; exec /usr/lib/scanistry/scanistry.py --approve "$aid"; fi
++      exit "$rc" ;;
+   update) exec /usr/lib/scanistry/scanistry.py --update ;;
+   logs) journalctl -u scanistry.service -u scanistry-broker.service -n 200 --no-pager ;;
+   # Detached from the terminal: the GUI now stays in the panel after its window
+diff --git a/usr/lib/scanistry/aide-accept-pending b/usr/lib/scanistry/aide-accept-pending
+index db236bd..671c9ef 100755
+--- a/usr/lib/scanistry/aide-accept-pending
++++ b/usr/lib/scanistry/aide-accept-pending
+@@ -1,4 +1,4 @@
+-#!/usr/bin/python3
++#!/usr/bin/python3 -I
+ # Scanistry privileged helper: promote Debian's pending AIDE database.
+ # This helper is root-owned and is intended to be invoked only by scanistry via
+ # a transient systemd unit with the normal host capability set.
+diff --git a/usr/lib/scanistry/scanistry-broker-prep b/usr/lib/scanistry/scanistry-broker-prep
+index 602e311..d9ea563 100755
+--- a/usr/lib/scanistry/scanistry-broker-prep
++++ b/usr/lib/scanistry/scanistry-broker-prep
+@@ -5,8 +5,15 @@
+ #   /run/lock/scanistry-aide.lock   the AIDE lock (normally made at boot by tmpfiles.d/scanistry-aide.conf)
+ #   /run/xtables.lock             iptables (legacy backend)
+ #   /run/ufw.lock                 ufw
++#   /run/scanistry-port            the dashboard's port, for the desktop window (5.0-28): scanistry.conf is readable only
++#                                by root and the service, so the window always used 8765, whatever "port" said
+ # An existing file, or anything that is not a plain missing name (a symbolic link, say), is left alone.
+ set -u
++# The same reading as scanistry.py's own: a whole number, held between 1 and 65535, else 8765.
++port=$(python3 -I -c 'import json
++p = int(json.load(open("/etc/scanistry/scanistry.conf", encoding="utf-8")).get("port", 8765))
++print(max(1, min(65535, p)))' 2>/dev/null) || port=8765
++(umask 022; printf '%s\n' "$port" >/run/scanistry-port.new && mv -fT /run/scanistry-port.new /run/scanistry-port) 2>/dev/null || true
+ if [ ! -e /run/lock/scanistry-aide.lock ] && [ ! -L /run/lock/scanistry-aide.lock ]; then
+     systemd-tmpfiles --create /usr/lib/tmpfiles.d/scanistry-aide.conf 2>/dev/null || true
+ fi
+diff --git a/usr/lib/scanistry/scanistry-gui.py b/usr/lib/scanistry/scanistry-gui.py
+index 02306a8..e3cadd7 100755
+--- a/usr/lib/scanistry/scanistry-gui.py
++++ b/usr/lib/scanistry/scanistry-gui.py
+@@ -61,7 +61,14 @@ def _gnome_shell():
+ # natively. Set QT_QPA_PLATFORM=xcb yourself if you ever need XWayland.
+ from pathlib import Path
+ TOKEN=Path('/var/lib/scanistry/api.token')
+-URL='https://127.0.0.1:8765/dashboard'
++# Written by root when the service starts; see scanistry-broker-prep.
++PORT_FILE=Path('/run/scanistry-port')
++def _port():
++    try: p=int(PORT_FILE.read_text()[:8])
++    except (OSError,ValueError): return 8765
++    return p if 1<=p<=65535 else 8765
++def _url(path='/dashboard'):
++    return f'https://127.0.0.1:{_port()}{path}'
+ CERT=Path('/etc/ssl/scanistry/dashboard.crt')
+ UNIT='scanistry.service'
+ ICON_DIR=Path('/usr/share/icons/hicolor')
+@@ -119,16 +126,16 @@ def _login_code(token):
+     the request, and with it the token, only after the handshake has succeeded."""
+     import json, ssl, urllib.request, urllib.error
+     ctx=_pinned_context()
+-    req=urllib.request.Request(URL.rsplit('/',1)[0]+'/api/login-code',data=b'{}',method='POST',
++    req=urllib.request.Request(_url('/api/login-code'),data=b'{}',method='POST',
+                                headers={'X-Scanistry-Token':token,'Content-Type':'application/json'})
+     try:
+         # Short: this runs on the GUI thread, and the service answers locally.
+         with urllib.request.urlopen(req,timeout=5,context=ctx) as r: return json.load(r).get('code')
+     except urllib.error.URLError as e:
+         if isinstance(getattr(e,'reason',None),ssl.SSLError):
+-            raise RuntimeError('whatever is answering on 127.0.0.1:8765 is not the Scanistry service: its certificate '
++            raise RuntimeError(f'whatever is answering on 127.0.0.1:{_port()} is not the Scanistry service: its certificate '
+                                f'does not match {CERT}. The token was NOT sent. Check: systemctl status scanistry; '
+-                               'sudo ss -ltnp | grep 8765') from None
++                               f'sudo ss -ltnp | grep {_port()}') from None
+         raise
+ 
+ def _browser_fallback(reason):
+@@ -170,12 +177,12 @@ def _browser_fallback(reason):
+     try:
+         code=_login_code(token)
+     except Exception as e:
+-        tell(f'Could not reach the Scanistry service at {URL} ({e}). Check: systemctl status scanistry'); return 1
++        tell(f'Could not reach the Scanistry service at {_url()} ({e}). Check: systemctl status scanistry'); return 1
+     finally:
+         token=None
+     if not code:
+         tell('The Scanistry service refused a login code; try again in a minute.'); return 1
+-    target=URL+'?code='+code
++    target=_url()+'?code='+code
+     # A normal browser does not know this machine's certificate, so it will warn once. Say
+     # why, and give the fingerprint to compare, without blocking the launch on a dialog.
+     fp=_cert_fingerprint()
+@@ -404,7 +411,7 @@ if HAVE_WEBENGINE:
+                 token=None
+             if not code:
+                 raise RuntimeError('the Scanistry service refused a login code; try again in a minute')
+-            self.web.setUrl(QUrl(URL+'?code='+code))
++            self.web.setUrl(QUrl(_url()+'?code='+code))
+             self.loaded=True; self.loading=False
+         except Exception as e:
+             self._load_failed(str(e))
+diff --git a/usr/lib/scanistry/scanistry-quarantine b/usr/lib/scanistry/scanistry-quarantine
+index 3e99ff5..db3f9e2 100755
+--- a/usr/lib/scanistry/scanistry-quarantine
++++ b/usr/lib/scanistry/scanistry-quarantine
+@@ -1,4 +1,4 @@
+-#!/usr/bin/python3
++#!/usr/bin/python3 -I
+ # Scanistry privileged helper: move a file into the quarantine vault, or put it back.
+ # Root-owned, mode 0700, and intended to be invoked only by scanistry inside a
+ # short-lived systemd transient unit with the normal host capability set (the
+@@ -18,6 +18,8 @@ import hashlib, json, os, re, stat, sys, time, uuid
+ VAULT = "/var/lib/scanistry-broker/quarantine"
+ ID_RE = re.compile(r"^[0-9a-f]{16}$")
+ CHUNK = 1 << 20
++# Left free on the vault's disk: filling it would stop logging and the rest of the system.
++KEEP_FREE = 512 << 20
+ 
+ 
+ def out(obj, rc=0):
+@@ -56,11 +58,37 @@ def open_dir_nofollow(dirpath):
+ def write_json_atomic(path, obj):
+     tmp = path + ".tmp"
+     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+-    with os.fdopen(fd, "w") as f:
+-        json.dump(obj, f, indent=1)
+-        f.flush()
+-        os.fsync(f.fileno())
+-    os.replace(tmp, path)
++    try:
++        with os.fdopen(fd, "w") as f:
++            json.dump(obj, f, indent=1)
++            f.flush()
++            os.fsync(f.fileno())
++        os.replace(tmp, path)
++    except BaseException:
++        remove(tmp)
++        raise
++
++
++def remove(*paths):
++    for p in paths:
++        try:
++            os.unlink(p)
++        except OSError:
++            pass
++
++
++def free_bytes(path):
++    v = os.statvfs(path)
++    return v.f_bavail * v.f_frsize
++
++
++def sync_dir(path):
++    """Make new names in PATH survive a power cut."""
++    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
++    try:
++        os.fsync(fd)
++    finally:
++        os.close(fd)
+ 
+ 
+ def quarantine(path, signature):
+@@ -97,6 +125,8 @@ def quarantine(path, signature):
+         data = os.path.join(VAULT, qid + ".qf")
+         meta = os.path.join(VAULT, qid + ".json")
+         os.makedirs(VAULT, mode=0o700, exist_ok=True)
++        if st.st_size > free_bytes(VAULT) - KEEP_FREE:
++            fail(f"not enough free disk space to quarantine {st.st_size} bytes (512 MB is kept free); nothing was removed")
+         h = hashlib.sha256()
+         size = 0
+         dst = os.open(data, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+@@ -108,14 +138,14 @@ def quarantine(path, signature):
+                         break
+                     h.update(buf)
+                     size += len(buf)
++                    # A file that is still growing must not fill the disk either.
++                    if size > st.st_size:
++                        raise ValueError("the file is still growing")
+                     f.write(buf)
+                 f.flush()
+                 os.fsync(f.fileno())
+         except Exception as e:
+-            try:
+-                os.unlink(data)
+-            except OSError:
+-                pass
++            remove(data)
+             fail(f"copy into quarantine failed: {e}")
+         # The file must still be the one we copied before it is removed.
+         try:
+@@ -123,7 +153,7 @@ def quarantine(path, signature):
+         except OSError:
+             now = None
+         if now is None or (now.st_dev, now.st_ino) != (st.st_dev, st.st_ino) or now.st_size != size:
+-            os.unlink(data)
++            remove(data)
+             fail("file changed while it was being quarantined; nothing was removed")
+         rec = {
+             "id": qid, "original_path": path, "size": size, "sha256": h.hexdigest(),
+@@ -131,12 +161,17 @@ def quarantine(path, signature):
+             "mtime": st.st_mtime, "signature": str(signature)[:300],
+             "quarantined_at": time.time(),
+         }
+-        write_json_atomic(meta, rec)
++        try:
++            write_json_atomic(meta, rec)
++            # Both files must be on disk before the original goes, or a power cut could lose it.
++            sync_dir(VAULT)
++        except Exception as e:
++            remove(data, meta)
++            fail(f"could not write the quarantine record: {e}; nothing was removed")
+         try:
+             os.unlink(name, dir_fd=pfd)
+         except OSError as e:
+-            os.unlink(data)
+-            os.unlink(meta)
++            remove(data, meta)
+             fail(f"could not remove the original ({e.strerror}); quarantine undone")
+         out({"ok": True, "id": qid, "original_path": path, "signature": rec["signature"], "size": size})
+     finally:
+@@ -210,6 +245,8 @@ def restore(qid, overwrite):
+                 os.utime(f.fileno(), (time.time(), float(rec.get("mtime", time.time()))))
+                 os.fsync(f.fileno())
+             os.replace(tmp, dname, src_dir_fd=dfd, dst_dir_fd=dfd)
++            # On disk under its own name before the copy in the vault goes.
++            os.fsync(dfd)
+         except Exception as e:
+             try:
+                 os.unlink(tmp, dir_fd=dfd)
+@@ -219,11 +256,7 @@ def restore(qid, overwrite):
+     finally:
+         os.close(src)
+         os.close(dfd)
+-    for p in (data, meta):
+-        try:
+-            os.unlink(p)
+-        except OSError:
+-            pass
++    remove(data, meta)
+     out({"ok": True, "id": qid, "restored_to": dest})
+ 
+ 
+diff --git a/usr/lib/scanistry/scanistry-state-dirs b/usr/lib/scanistry/scanistry-state-dirs
+new file mode 100755
+index 0000000..ae61026
+--- /dev/null
++++ b/usr/lib/scanistry/scanistry-state-dirs
+@@ -0,0 +1,130 @@
++#!/usr/bin/python3 -I
++# Scanistry (5.0-28): create and own the folders of the unprivileged half, run as root by postinst.
++#
++# /var/lib/scanistry and /var/log/scanistry belong to the account "scanistry", so anything in them may have been
++# put there by that account, also while this runs. Up to 5.0-27 postinst used install -d, chmod and find -exec chown
++# on paths inside them. install -d and chmod follow a symbolic link: /var/lib/scanistry/reports replaced by a link to
++# /etc gave /etc to the account at the next upgrade. Here every step goes through an open descriptor that was opened
++# with O_NOFOLLOW, so it can only act on the object that was checked:
++#   - "reports" and "captures" that are not real folders are moved aside (the link itself, never its target)
++#   - a folder on another file system, and a file with more than one hard link, are left alone
++#
++#   scanistry-state-dirs [STATE LOG UID GID LOG_GID]      (the arguments are for tests/test_5028.py)
++import grp, os, pwd, stat, sys, time
++
++DIR = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
++FILE = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY | os.O_CLOEXEC
++MAX_DEPTH = 32
++
++
++def say(msg):
++    print("Scanistry: " + msg, file=sys.stderr)
++
++
++def own(fd, uid, gid):
++    st = os.fstat(fd)
++    if (st.st_uid, st.st_gid) != (uid, gid):
++        os.fchown(fd, uid, gid)
++
++
++def subdir(parent, name, mode):
++    """An open descriptor on the real folder NAME in PARENT, made if it is missing."""
++    for _ in range(5):
++        try:
++            os.mkdir(name, mode, dir_fd=parent)
++        except FileExistsError:
++            pass
++        try:
++            return os.open(name, DIR, dir_fd=parent)
++        except OSError:
++            # A symbolic link or a file. rename() acts on the entry itself, never on what a link leads to.
++            aside = "%s.not-a-folder-%d" % (name, time.time_ns())
++            try:
++                os.rename(name, aside, src_dir_fd=parent, dst_dir_fd=parent)
++                say("%s was not a folder; moved it to %s" % (name, aside))
++            except FileNotFoundError:
++                pass
++    raise OSError("%s keeps being replaced" % name)
++
++
++def walk(fd, dev, uid, gid, depth=0):
++    for name in os.listdir(fd):
++        try:
++            st = os.stat(name, dir_fd=fd, follow_symlinks=False)
++            if stat.S_ISDIR(st.st_mode):
++                flags = DIR
++            elif stat.S_ISREG(st.st_mode):
++                flags = FILE
++            else:
++                continue
++            sub = os.open(name, flags, dir_fd=fd)
++        except OSError:
++            continue
++        try:
++            st = os.fstat(sub)          # what was really opened, not what was looked at before
++            if st.st_dev != dev:
++                continue
++            if stat.S_ISDIR(st.st_mode):
++                if depth < MAX_DEPTH:
++                    walk(sub, dev, uid, gid, depth + 1)
++                own(sub, uid, gid)
++            elif stat.S_ISREG(st.st_mode) and st.st_nlink == 1:
++                own(sub, uid, gid)
++        except OSError as e:
++            say("%s: %s" % (name, e.strerror))
++        finally:
++            os.close(sub)
++
++
++def main(argv):
++    if len(argv) == 6:
++        state, logdir = argv[1], argv[2]
++        uid, gid, lgid = (int(x) for x in argv[3:])
++    elif len(argv) == 1:
++        state, logdir = "/var/lib/scanistry", "/var/log/scanistry"
++        pw = pwd.getpwnam("scanistry")
++        uid, gid = pw.pw_uid, grp.getgrnam("scanistry").gr_gid
++        lgid = grp.getgrnam("adm").gr_gid
++    else:
++        print("usage: scanistry-state-dirs", file=sys.stderr)
++        return 2
++    os.umask(0o077)
++    # The two top folders sit in root's own /var/lib and /var/log, so only root can have replaced them by a link.
++    top = os.open(os.path.dirname(state), os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
++    sfd = subdir(top, os.path.basename(state), 0o700)
++    os.close(top)
++    # The contents first, the folder last: a folder that still belongs to root cannot be changed by anyone else.
++    walk(sfd, os.fstat(sfd).st_dev, uid, gid)
++    for name in ("reports", "captures"):
++        fd = subdir(sfd, name, 0o700)
++        own(fd, uid, gid)
++        os.fchmod(fd, 0o700)
++        os.close(fd)
++    own(sfd, uid, gid)
++    os.fchmod(sfd, 0o700)
++    os.close(sfd)
++
++    top = os.open(os.path.dirname(logdir), os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
++    lfd = subdir(top, os.path.basename(logdir), 0o750)
++    os.close(top)
++    for name in os.listdir(lfd):
++        if not name.startswith("scanistry.log"):
++            continue
++        try:
++            fd = os.open(name, FILE, dir_fd=lfd)
++        except OSError:
++            continue
++        try:
++            st = os.fstat(fd)
++            if stat.S_ISREG(st.st_mode) and st.st_nlink == 1:
++                own(fd, uid, lgid)
++        finally:
++            os.close(fd)
++    own(lfd, uid, lgid)
++    os.fchmod(lfd, 0o750)
++    os.close(lfd)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv))
+diff --git a/usr/lib/scanistry/scanistry-suricata-setup b/usr/lib/scanistry/scanistry-suricata-setup
+index d0e104c..2e76f01 100755
+--- a/usr/lib/scanistry/scanistry-suricata-setup
++++ b/usr/lib/scanistry/scanistry-suricata-setup
+@@ -1,4 +1,4 @@
+-#!/usr/bin/python3
++#!/usr/bin/python3 -I
+ # Scanistry privileged helper: finish Suricata's setup so it watches the right
+ # network interface and has rules loaded, without the administrator editing
+ # /etc/suricata/suricata.yaml by hand.
+diff --git a/usr/lib/scanistry/scanistry-tls b/usr/lib/scanistry/scanistry-tls
+index 8f2f627..2c6fceb 100755
+--- a/usr/lib/scanistry/scanistry-tls
++++ b/usr/lib/scanistry/scanistry-tls
+@@ -1,4 +1,4 @@
+-#!/usr/bin/python3
++#!/usr/bin/python3 -I
+ # Scanistry -- local host security daemon and dashboard.
+ # Copyright (C) 2025-2026 Scanistry Project
+ #
+diff --git a/usr/lib/scanistry/scanistry-uninstall b/usr/lib/scanistry/scanistry-uninstall
+index 91bc426..35ec96d 100755
+--- a/usr/lib/scanistry/scanistry-uninstall
++++ b/usr/lib/scanistry/scanistry-uninstall
+@@ -1,4 +1,4 @@
+-#!/usr/bin/python3
++#!/usr/bin/python3 -I
+ # Scanistry -- local host security daemon and dashboard.
+ # Copyright (C) 2025-2026 Scanistry Project
+ #
+diff --git a/usr/lib/scanistry/scanistry.py b/usr/lib/scanistry/scanistry.py
+index 2a70933..f52a7ed 100755
+--- a/usr/lib/scanistry/scanistry.py
++++ b/usr/lib/scanistry/scanistry.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/python3
++#!/usr/bin/python3 -I
+ # Scanistry -- local host security daemon and dashboard.
+ # Copyright (C) 2025-2026 Scanistry Project
+ #
+@@ -80,7 +80,7 @@ if ROLE=='web' and os.geteuid()==0 and not ({'--broker-verbs','--help','-h'}|_AP
+     _drop_privileges()
+ 
+ APP='scanistry'
+-VERSION_FALLBACK='5.0-27'
++VERSION_FALLBACK='5.0-28'
+ 
+ def _installed_version():
+     try:
+@@ -389,7 +389,9 @@ def _clam_user_props():
+     account (no clamd package) the profile is used as it is."""
+     try: pwd.getpwnam('clamav')
+     except KeyError: return []
+-    return ['User=clamav','AmbientCapabilities=CAP_DAC_READ_SEARCH']
++    # 5.0-28: SecureBits, because clamscan asks access() before it opens a file, and for a user other than root access()
++    # ignores capabilities unless this bit is set. Without it clamscan read nothing in a private home folder.
++    return ['User=clamav','AmbientCapabilities=CAP_DAC_READ_SEARCH','SecureBits=no-setuid-fixup']
+ 
+ def _run_transient(cmd, timeout=60, input_text=None, prefix='scanistry-priv', props=None, head=0, save_to=None, tail=20000, stdin_path=None, stdin_fd=None, profile=None):
+     # Shared helper for run_privileged()/aide_init()/the scan jobs: run cmd in a
+@@ -1284,7 +1286,9 @@ _AIDE_CONFS=('/etc/aide/aide.conf','/var/lib/aide/aide.conf.autogenerated')
+ # with the first 4 bytes as SCM_RIGHTS, so the broker never has to open a path the unprivileged
+ # side chose. The peer is identified by SO_PEERCRED, which the kernel fills in, not by anything
+ # the client says.
+-_BROKER_MAX_REQ=16<<20
++# The largest real request, 5000 package names to upgrade, is about 0.7 MB. 64 requests are served at once, and the
++# broker may use 1 GB in all, so the 16 MB allowed up to 5.0-27 let the unprivileged half get it killed.
++_BROKER_MAX_REQ=1<<20
+ _BROKER_MAX_RESP=96<<20
+ 
+ class PassFD(int):
+@@ -2387,7 +2391,7 @@ def ufw_state():
+ # and it is removed on the next check once UFW is active. It stays in place if
+ # scanistry stops (fail closed); removing the package deletes the table.
+ _FALLBACK_LOG_PREFIX='[SCANISTRY BLOCK] '
+-_FALLBACK={'on':None,'inactive_reads':0,'script':''}
++_FALLBACK={'on':None,'inactive_reads':0,'script':'','retry':0.0}
+ 
+ def _fallback_ssh_ports():
+     """TCP ports of SSH sessions in use right now. Dropping new connections must not
+@@ -2467,10 +2471,15 @@ def fallback_firewall_check():
+     st=_FALLBACK
+     if not CFG.get('fallback_firewall',True):
+         st['inactive_reads']=0
+-        if st['on'] is not False and _fallback_remove():
+-            if st['on']: log('fallback firewall removed: it was turned off in the response policy','WARN')
+-            st['on']=False
++        # While UFW is off this waits for an administrator's approval. 5.0-28: ask every half hour, not every minute
++        # (each time a new request and a log line); an approved request shows as the chain being gone.
++        if st['on'] is not False and (time.monotonic()>=st['retry'] or not _fallback_present()):
++            if _fallback_remove():
++                if st['on']: log('fallback firewall removed: it was turned off in the response policy','WARN')
++                st['on']=False; st['retry']=0.0
++            else: st['retry']=time.monotonic()+1800
+         return
++    st['retry']=0.0
+     u=ufw_state()
+     if u=='unknown': return
+     if u=='active':
+@@ -3539,7 +3548,6 @@ def _aide_scanistry_file(p):
+ def _aide_account_story(base):
+     """What the system log says happened to accounts since the snapshot: (only system accounts were added, text),
+     or None when the log has nothing (rotated away, or no rsyslog)."""
+-    import pwd
+     events=[]
+     for f in ('/var/log/auth.log.1','/var/log/auth.log'):
+         try:
+@@ -4542,7 +4550,6 @@ _AUTH_NET_PROGRAMS={'sshd','sshd-session','sshd-auth'}
+ def _sshd_uids():
+     uids={0}
+     try:
+-        import pwd
+         for name in ('sshd','_sshd'):
+             try: uids.add(pwd.getpwnam(name).pw_uid)
+             except KeyError: pass
+@@ -4726,7 +4733,9 @@ def journal_events():
+         if JOURNALSTATE.exists():
+             state=json.loads(JOURNALSTATE.read_text())
+             ts=float(state.get('ts',0))
+-            if ts>0:
++            # 5.0-28: a time in the future means the clock was set back since. Asking for records after it returned
++            # nothing, so failed logins and port scans went unseen until the clock had caught up again.
++            if 0<ts<=time.time()+5:
+                 # Never more than 15 minutes back: after a long stop or a clock jump the
+                 # backlog could take longer to print than the 45 s allowed, and the same,
+                 # growing backlog was asked for again every minute from then on.
+@@ -5039,41 +5048,63 @@ def _ids_read_alerts():
+     file, so a restart never replays old history. A rotated file (new inode), an emptied one, or one emptied
+     and refilled past the old position (its first bytes, which hold a timestamp, changed) is read from its start."""
+     path=Path(str(CFG.get('ids_eve_path')))
+-    out=[]; total=0; deadline=time.time()+10; tail=b''
++    out=[]; deadline=time.time()+10
++    def read_on(fh):
++        total=0; tail=b''
++        fh.seek(_IDS['pos'])
++        while time.time()<deadline and total<_IDS_MAX_READ:
++            chunk=fh.read(1<<20)
++            if not chunk: break
++            total+=len(chunk)
++            lines=(tail+chunk).split(b'\n'); new_tail=lines.pop()
++            _IDS['pos']+=len(tail)+len(chunk)-len(new_tail)
++            tail=new_tail
++            if len(tail)>_IDS_MAX_LINE:
++                _IDS['pos']+=len(tail); tail=b''
++            for line in lines:
++                # eve.json also holds dns, http, flow and stats records; only alerts matter here.
++                if b'"alert"' not in line: continue
++                try: rec=json.loads(line)
++                except ValueError: continue
++                al=rec.get('alert') if isinstance(rec,dict) else None
++                if not isinstance(al,dict) or rec.get('event_type')!='alert': continue
++                if len(out)>=_IDS_MAX_ALERTS: _IDS['dropped']+=1; continue
++                out.append((rec,al))
++    def keep(fh):
++        # 5.0-28: the file stays open until the next call, so what Suricata wrote between the last call and a
++        # rotation can still be read. It used to be skipped: up to a minute of alerts at every rotation.
++        old=_IDS.get('fh'); _IDS['fh']=fh
++        if old is not None and old is not fh:
++            try: old.close()
++            except OSError: pass
++    fh=None
+     try:
+-        with _priv_open(path) as fh:
+-            st=os.fstat(fh.fileno())
+-            if not stat.S_ISREG(st.st_mode): return []
+-            head=fh.read(64)
+-            if _IDS['inode']!=st.st_ino:
+-                first=_IDS['inode'] is None
+-                _IDS['inode']=st.st_ino; _IDS['pos']=st.st_size if first else 0
+-            elif st.st_size<_IDS['pos'] or (len(_IDS['head'])==64 and head[:64]!=_IDS['head']):
+-                _IDS['pos']=0
+-            _IDS['head']=head
+-            fh.seek(_IDS['pos'])
+-            while time.time()<deadline and total<_IDS_MAX_READ:
+-                chunk=fh.read(1<<20)
+-                if not chunk: break
+-                total+=len(chunk)
+-                lines=(tail+chunk).split(b'\n'); new_tail=lines.pop()
+-                _IDS['pos']+=len(tail)+len(chunk)-len(new_tail)
+-                tail=new_tail
+-                if len(tail)>_IDS_MAX_LINE:
+-                    _IDS['pos']+=len(tail); tail=b''
+-                for line in lines:
+-                    # eve.json also holds dns, http, flow and stats records; only alerts matter here.
+-                    if b'"alert"' not in line: continue
+-                    try: rec=json.loads(line)
+-                    except ValueError: continue
+-                    al=rec.get('alert') if isinstance(rec,dict) else None
+-                    if not isinstance(al,dict) or rec.get('event_type')!='alert': continue
+-                    if len(out)>=_IDS_MAX_ALERTS: _IDS['dropped']+=1; continue
+-                    out.append((rec,al))
++        fh=_priv_open(path)
++        st=os.fstat(fh.fileno())
++        if not stat.S_ISREG(st.st_mode): fh.close(); return []
++        head=fh.read(64)
++        if _IDS['inode']!=st.st_ino:
++            first=_IDS['inode'] is None
++            if not first and _IDS.get('fh') is not None:
++                try: read_on(_IDS['fh'])
++                except (OSError,ValueError) as e: log(f'suricata: the rest of the rotated alert log could not be read: {e}','WARN')
++            _IDS['inode']=st.st_ino; _IDS['pos']=st.st_size if first else 0
++        elif st.st_size<_IDS['pos'] or (len(_IDS['head'])==64 and head[:64]!=_IDS['head']):
++            _IDS['pos']=0
++        _IDS['head']=head
++        keep(fh)
++        read_on(fh)
+     except FileNotFoundError:
+-        _IDS['inode']=None; _IDS['head']=b''
++        # Between a rotation and Suricata making the new file: finish the old one, and read the new one from its start.
++        if _IDS.get('fh') is not None:
++            try: read_on(_IDS['fh'])
++            except (OSError,ValueError): pass
++            keep(None); _IDS['inode']=-1
++        elif _IDS['inode']!=-1: _IDS['inode']=None
++        _IDS['head']=b''
+     except OSError as e:
+         log(f'suricata alert log unreadable: {e}','WARN')
++        if fh is not None and fh is not _IDS.get('fh'): fh.close()
+     return out
+ 
+ _EVE_TYPE=re.compile(rb'"event_type"\s*:\s*"([a-z_]{1,24})"')
+@@ -6114,9 +6145,21 @@ def _aide_processes_running():
+     # Defensive check for AIDE invocations which did not use our shared systemd lock.
+     try:
+         out=subprocess.check_output(['pgrep','-a','-f',r'(^|/)(aide|aideinit)( |$)'],text=True,stderr=subprocess.DEVNULL,timeout=5)
+-        return [line for line in out.splitlines() if line.strip()]
+     except Exception:
+         return []
++    # 5.0-28: only root's and _aide's. AIDE needs one of them, and any user can start a program that calls itself
++    # "aide", which used to keep every integrity check and baseline change away for as long as it ran.
++    owners={0}
++    try: owners.add(pwd.getpwnam('_aide').pw_uid)
++    except KeyError: pass
++    found=[]
++    for line in out.splitlines():
++        pid=line.split(None,1)[0] if line.strip() else ''
++        if not pid.isdigit(): continue
++        try: uid=int(next(l.split()[1] for l in Path(f'/proc/{pid}/status').read_text().splitlines() if l.startswith('Uid:')))
++        except (OSError,ValueError,StopIteration,IndexError): continue
++        if uid in owners: found.append(line)
++    return found
+ 
+ 
+ def external_aide():
+@@ -6133,7 +6176,6 @@ def external_aide():
+         user=''
+         try:
+             uid=int(next(l.split()[1] for l in Path(f'/proc/{pid}/status').read_text().splitlines() if l.startswith('Uid:')))
+-            import pwd
+             user=pwd.getpwuid(uid).pw_name
+         except Exception: pass
+         # "1234 " (no command after the pid) passed the old ' ' in line test and then raised IndexError.
+@@ -6683,7 +6725,6 @@ _RKH_PRIVILEGED_GROUPS={'root','sudo','wheel','adm','shadow','disk','kmem','dock
+ 
+ def _is_login_user(name):
+     try:
+-        import pwd
+         return pwd.getpwnam(name).pw_uid>=1000
+     except Exception:
+         return False
+@@ -6728,7 +6769,6 @@ def _rkhunter_classify(block):
+         members=[re.match(r"\s*User '([^']+)' has been added to the group\s*$",b) for b in body if b.strip()]
+         if members and all(members) and {x.group(1) for x in members}=={'scanistry'}:
+             try:
+-                import pwd
+                 u=pwd.getpwnam('scanistry')
+                 if 100<=u.pw_uid<1000 and (u.pw_shell.endswith('nologin') or u.pw_shell.endswith('/false')):
+                     return True,f"Scanistry's own service account, added to {m.group(1)} by its installer so it can read the logs"
+@@ -6749,7 +6789,6 @@ def _rkhunter_classify(block):
+     m=re.match(r"Warning: User '([^']+)' has been added to the passwd file",head)
+     if m:
+         try:
+-            import pwd
+             u=pwd.getpwnam(m.group(1))
+             if 100<=u.pw_uid<1000 and (u.pw_shell.endswith('nologin') or u.pw_shell.endswith('/false')):
+                 return True,f'system account (uid {u.pw_uid}, no login shell) created by a package'
+@@ -6858,7 +6897,7 @@ def _clamav_build_list(paths, out_path, max_bytes):
+     for pat in _clamav_excludes():
+         try: excl.append(re.compile(pat))
+         except re.error: log(f'ignoring invalid ClamAV exclude regex: {pat}','WARN')
+-    st={'listed':0,'too_big':0,'special':0,'excluded':0,'unreadable_dirs':0}
++    st={'listed':0,'too_big':0,'special':0,'excluded':0,'unreadable_dirs':0,'odd_name':0}
+     with open(out_path,'w',encoding='utf-8',errors='surrogateescape') as f:
+         os.chmod(out_path,0o600)
+         for top in paths:
+@@ -6871,9 +6910,11 @@ def _clamav_build_list(paths, out_path, max_bytes):
+                     for e in it:
+                         try:
+                             path=e.path
+-                            if '\n' in path: continue
+                             if any(rx.match(path) for rx in excl): st['excluded']+=1; continue
+                             if e.is_symlink(): continue
++                            # A list has one name per line, so these cannot be on it. A folder is still walked past
++                            # here; what is under it is counted, and the report says so (5.0-28).
++                            if '\n' in path and not e.is_dir(follow_symlinks=False): st['odd_name']+=1; continue
+                             if e.is_dir(follow_symlinks=False): stack.append(path); continue
+                             if not e.is_file(follow_symlinks=False): st['special']+=1; continue
+                             size=e.stat(follow_symlinks=False).st_size
+@@ -7038,7 +7079,8 @@ def _scan_clamav():
+     if infected_total: status='findings-or-error'; rc=1
+     elif _cancelled(): status='interrupted'; rc=130
+     elif timed_out: status='timeout'; rc=124
+-    elif errors>tol: status='warning'; rc=2
++    elif errors and not scanned: status='error'; rc=2          # 5.0-28: nothing was scanned; that was shown as "info"
++    elif errors>tol or errors>scanned: status='warning'; rc=2
+     elif errors>0: status='info'; rc=0
+     else: status='ok'; rc=0
+     lines=[f'ClamAV scan of: {", ".join(paths)}',
+@@ -7048,7 +7090,10 @@ def _scan_clamav():
+            f'Infected files: {infected_total}',
+            f'Errors: {errors}',
+            f'Time: {secs}s']
++    if st['odd_name']: lines.append(f'NOT SCANNED: {st["odd_name"]} file(s) with a line break in their name or folder. Ordinary programs do not make such names; '
++                                    "list them with: sudo find "+' '.join(shlex.quote(p) for p in paths)+" -path $'*\\n*' -type f")
+     if timed_out: lines.append(f'The scan hit clamav_timeout ({int(CFG.get("clamav_timeout",7200))}s) and was stopped; results above are partial.')
++    if errors and not scanned: lines.append('NOTHING WAS SCANNED: ClamAV could not read any of the files. This is not a clean result.')
+     if errors and status=='info': lines.append('A handful of errors is normal on a live system (files that changed or vanished mid-scan).')
+     lines+=notes
+     if infected:
+@@ -7137,7 +7182,9 @@ def _mark_job_run(*keys):
+ def _job_runs():
+     try:
+         runs=json.loads(JOBRUNS.read_text())
+-        return {str(k):float(v) for k,v in runs.items()} if isinstance(runs,dict) else {}
++        # 5.0-28: a time in the future (the clock was wrong when the job ran) would put the next run off until then.
++        now=time.time()
++        return {str(k):float(v) for k,v in runs.items() if float(v)<=now+60} if isinstance(runs,dict) else {}
+     except Exception: return {}
+ 
+ def _job_busy(result):
+@@ -7811,6 +7858,8 @@ def _pcapng_records(fh, st):
+         body=fh.read(blen-8)
+         if len(body)<blen-8: st['truncated']=True; return
+         st['bytes']+=blen
++        # Blocks without a packet never reach the caller, which checks the limits, so check here too (5.0-28).
++        if st['bytes']>=_PCAP_MAX_BYTES or time.time()>st.get('deadline',float('inf')): st['stopped']='stopped at its size or time limit'; return
+         if btype==1:                                    # interface description
+             if len(body)>=2 and len(links)<256: links.append(struct.unpack(end+'H',body[:2])[0])
+         elif btype==6:                                  # enhanced packet
+@@ -7890,7 +7939,7 @@ def _cap_decode(link, d, st, pairs):
+ def _builtin_capture_summary(path):
+     st={'frames':0,'bytes':0,'ip':0,'bad':0,'truncated':False,'stopped':'',
+         'link':{},'l3':{'IPv4':0,'IPv6':0,'ARP':0,'Other':0},'l4':{},'app':{}}
+-    pairs={}; deadline=time.time()+_PCAP_MAX_SECS
++    pairs={}; deadline=st['deadline']=time.time()+_PCAP_MAX_SECS
+     fd=os.open(str(path),os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+     with os.fdopen(fd,'rb',buffering=1<<20) as fh:
+         if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode): raise _CapErr('not a regular file')
+@@ -8274,11 +8323,12 @@ class Handler(BaseHTTPRequestHandler):
+         if path=='/api/response-policy': return self.sendj({'policy':{k:CFG.get(k) for k in _POLICY_KEYS}})
+         if path=='/dashboard':
+             q=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+-            cookie_ok=self.auth()
++            # do_GET() let this request through for one of two reasons: a login code, or a valid session.
++            # (Asking auth() again counted one stale cookie as two failed logins.)
++            cookie_ok=not self._code_ok
+             # Only a single-use login code (minted with the API token) starts a session.
+             token_ok=self._code_ok
+-            if not cookie_ok and not token_ok: return self.sendj({'error':'unauthorized'},401)
+-            if token_ok and not cookie_ok:
++            if token_ok:
+                 # Fresh login via a single-use code: exchange it for a session
+                 # cookie and redirect to the bare URL. The cookie is a random,
+                 # expiring session id, not the API token.
+@@ -10003,7 +10053,9 @@ def _bv_clamav_batch(mode,timeout,batch_file,out_file):
+ 
+ @_verb('scan.clamscan_file','clamscan one file before quarantining it',remote=False,path=_A(_v_user_file))
+ def _bv_clamscan_file(path):
+-    return run(['clamscan','--infected','--no-summary',path],300)
++    # 5.0-28: in a unit of its own, as the clamav user. clamscan loads every signature (960 MB and growing) and used to
++    # do that as root inside the broker, whose limit is 1 GB for everything.
++    return _run_transient(['clamscan','--infected','--no-summary',path],300,prefix='scanistry-clamav',props=_clam_user_props(),profile='clamav')
+ 
+ @_verb('job.aide_init','aideinit --yes (first baseline)',remote=False,timeout=_A(_vint(300,259200)))
+ def _bv_aide_init(timeout):
+@@ -10543,7 +10595,9 @@ def _gate_quarantine(path,force,anyway,signature):
+     return None
+ 
+ def _gate_svc(unit,action):
+-    if action not in ('stop','disable'): return None
++    # 5.0-28: with allow_manual_service_control=true every action on a unit Scanistry does not manage waits for an
++    # administrator. Starting or enabling a service can open the machine as much as stopping one.
++    if action not in ('stop','disable') and unit in _managed_units(): return None
+     # Refused anyway by _bv_svc_control (protected, or outside the managed set with manual control off): not parked.
+     rc,canon=run(['systemctl','show','-p','Id','--value','--',unit],10)
+     canon=canon.strip() if rc==0 else ''
+@@ -10683,19 +10737,7 @@ def _main_approvals():
+     """sudo scanistryctl approvals | approve ID [-y] | deny ID. Root only; talks to the broker and nothing else."""
+     if os.geteuid()!=0:
+         print('scanistryctl: approvals need root (sudo scanistryctl ...)',file=sys.stderr); return 1
+-    def call(verb,**args):
+-        s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+-        try:
+-            s.connect(BROKER_SOCK)
+-            _sock_send(s,{'verb':verb,'args':args,'fd_args':[],'bind':False})
+-            resp,fds=_sock_recv(s,_BROKER_MAX_RESP,1)
+-            for f in fds: os.close(f)
+-        except (FileNotFoundError,ConnectionRefusedError):
+-            return {'error':'the Scanistry privilege broker is not running (sudo systemctl restart scanistry)'}
+-        finally: s.close()
+-        if not isinstance(resp,dict): return {'error':'malformed broker reply'}
+-        if 'refused' in resp: return {'error':str(resp['refused'])}
+-        return resp.get('result')
++    call=_root_broker_call
+     a=sys.argv
+     if '--approvals' in a:
+         r=call('approval.list')
+@@ -11107,8 +11149,9 @@ def background():
+         newest=0.0
+         for pat in patterns:
+             for f in REPORTS.glob(pat):
+-                try: newest=max(newest,f.stat().st_mtime)
+-                except OSError: pass
++                try: mt=f.stat().st_mtime
++                except OSError: continue
++                if mt<=now0+60: newest=max(newest,mt)      # not a report dated in the future
+         return newest
+     runs=_job_runs()
+     for key,_ in ALL_JOBS:
+@@ -11358,6 +11401,15 @@ def _daemon_running():
+     rc,_=run(['systemctl','is-active','--quiet','scanistry.service'],10)
+     return rc==0
+ 
++def _oneshot_done(r):
++    """Print a one-shot result. Exit code 0: the job ran to its end, whatever it found; 1: it did not (5.0-28, it was
++    always 0, so a script could not tell a failed scan from a good one)."""
++    print(json.dumps(r,indent=2))
++    if not isinstance(r,dict): return 1 if r is None else 0
++    parts=r.get('results') if isinstance(r.get('results'),list) else []
++    if r.get('ok') is False or r.get('busy') or r.get('interrupted'): return 1
++    return 1 if any(isinstance(x,dict) and x.get('status') in ('error','timeout','busy','interrupted','not-initialized') for x in parts) else 0
++
+ def _main_oneshot():
+     token_value()
+     # The one-shot modes (scanistryctl scan, scan-*, cve, update, feed-update)
+@@ -11366,8 +11418,8 @@ def _main_oneshot():
+     # and it pruned and rewrote blocks.json from a second process that shares
+     # no lock with the daemon, so a block the daemon added meanwhile could be
+     # dropped from the file.
+-    if '--once-cve' in sys.argv: print(json.dumps(cve_scan(),indent=2)); return 0
+-    if '--update' in sys.argv: print(json.dumps(package_update(),indent=2)); return 0
++    if '--once-cve' in sys.argv: return _oneshot_done(cve_scan())
++    if '--update' in sys.argv: return _oneshot_done(package_update())
+     if '--feed-update' in sys.argv:
+         # A feed update rewrites blocks.json and the firewall; two processes doing that
+         # at once lose each other's blocks (the lock is per process). The running
+@@ -11376,12 +11428,12 @@ def _main_oneshot():
+             print(json.dumps({'ok':False,'error':'scanistry.service is running and owns the block list. Use "Update feeds now" '
+                               'on the Threat Intelligence page, or stop the service first (sudo systemctl stop scanistry).'},indent=2))
+             return 1
+-        print(json.dumps(feed_update(),indent=2)); return 0
+-    if '--aide-init' in sys.argv: print(json.dumps(aide_init(),indent=2)); return 0
++        return _oneshot_done(feed_update())
++    if '--aide-init' in sys.argv: return _oneshot_done(aide_init())
+     if '--aide-accept' in sys.argv:
+-        print(json.dumps(aide_accept_pending(True),indent=2)); return 0
++        return _oneshot_done(aide_accept_pending(True))
+     if '--aide-reinitialize' in sys.argv:
+-        print(json.dumps(aide_reinitialize(True),indent=2)); return 0
++        return _oneshot_done(aide_reinitialize(True))
+     if '--once-job' in sys.argv:
+         # Run a single scan job immediately by name, bypassing the weekly/daily
+         # schedule -- e.g. `scanistryctl scan-aide` when you only want AIDE's
+@@ -11391,7 +11443,7 @@ def _main_oneshot():
+         jobs=dict(SCAN_JOBS+[CLAMAV_JOB])
+         if key not in jobs:
+             print(json.dumps({'ok':False,'error':f'unknown job "{key}"; choices: {sorted(jobs)}'},indent=2)); return 1
+-        print(json.dumps(run_scan_job(key,jobs[key]),indent=2)); return 0
++        return _oneshot_done(run_scan_job(key,jobs[key]))
+     return 2
+ 
+ def _main_daemon():
+diff --git a/usr/share/doc/scanistry/CHANGELOG-5.0-28 b/usr/share/doc/scanistry/CHANGELOG-5.0-28
+new file mode 100644
+index 0000000..62a5046
+--- /dev/null
++++ b/usr/share/doc/scanistry/CHANGELOG-5.0-28
+@@ -0,0 +1,64 @@
++Scanistry 5.0-28
++
++Security release after a source audit of 5.0-27. One serious hole closed (from the service account to root at an
++upgrade), several faults in monitoring fixed. No setting, API key or password in scanistry.conf is touched, and
++scanistry.conf is not replaced (it is a conffile). No new package is needed (adduser is named in Depends now; every
++supported system has it).
++
++From the service account to root at the next upgrade (fixed)
++- postinst ran "install -d -o scanistry" and "chmod" on /var/lib/scanistry/reports and /captures, inside a folder that
++  belongs to the unprivileged account. Both commands follow symbolic links. Whoever had taken over the dashboard half
++  could replace "reports" by a link to /etc, and the next upgrade or reinstall of Scanistry gave /etc to that account.
++  The ownership pass (find ... -exec chown) could be raced in the same way.
++- The new helper /usr/lib/scanistry/scanistry-state-dirs does this work through open descriptors that never follow a
++  link, also while somebody keeps swapping folders. A "reports" or "captures" that is not a folder is moved aside.
++
++Monitoring
++- Clock set back: the journal monitor remembered the newest time it had seen. After the clock was corrected backwards
++  it asked for records from the future and got none, so failed logins and port scans went unseen until the clock had
++  caught up. A stored time in the future is now ignored; likewise for the last-run times of the scans.
++- AIDE: any user could keep every integrity check away by running a program that called itself "aide". Only processes
++  of root and _aide count now.
++- Suricata: alerts written between the last look and a log rotation (up to a minute) were skipped. They are read now.
++- ClamAV without clamd: when clamd was not running, the scan fell back to clamscan, which (since 5.0-6) could not read
++  private home folders. It scanned nothing there, missed what was in them, and the report said "info" with "a handful
++  of errors is normal". clamscan can read them again, and a scan that read nothing is an error.
++- ClamAV: files with a line break in their name cannot be put on a scan list and were skipped without a word. The
++  report now says how many there are and how to list them.
++
++The privilege broker
++- The ClamAV check before a quarantine ran inside the broker, as root. clamscan needs about 960 MB with today's
++  signatures and the broker may use 1 GB, so a little more and the broker would have been killed. It now runs in a
++  unit of its own, as the clamav user.
++- A request may be 1 MB (was 16 MB; the largest real one is about 0.7 MB): 64 large ones at once could exhaust the limit.
++- With allow_manual_service_control=true, every action on a service outside the Scanistry-managed set waits for
++  "sudo scanistryctl approve ID". Up to 5.0-27 start, enable and restart did not. The setting is off by default.
++- Switching the fallback firewall off while UFW is off asks for approval every half hour, not every minute.
++
++Quarantine
++- A file larger than the free space (512 MB is kept free) is refused before anything is copied. A file that grows while
++  it is copied is refused too.
++- The copy and its record are on disk, with their names, before the original is removed, and the same on a restore.
++- A record that cannot be written no longer leaves a copy behind in the vault.
++
++Other fixes
++- The desktop window always used port 8765, whatever "port" in scanistry.conf said. It reads the port from
++  /run/scanistry-port now, written when the service starts.
++- scanistryctl scan-*, cve, update, feed-update and aide-*: exit code 1 when the job could not run or finish. It was
++  always 0. Findings are still 0.
++- A stale session cookie counted as two failed logins on /dashboard.
++- A capture file made only of blocks without packets did not obey the size and time limits of the analysis.
++- root's Python programs run with -I: PYTHON* variables and a user's own modules are ignored.
++- purge also removes /run/scanistry-suricata-setup.lock.
++- aide-common is recommended: it has aideinit, which "Build AIDE database" needs (apt installs it by default).
++
++Dead code
++- _main_approvals() had its own copy of _root_broker_call(); five repeated "import pwd" lines.
++
++Tests
++- New: tests/test_5028.py. 22 of its checks fail on 5.0-27.
++
++Upgrading: sudo apt install ./scanistry_5.0-28_amd64.deb
++- The service restarts once.
++- If you think the dashboard account was ever taken over, look at "ls -ld /etc /var/lib/scanistry/reports" first:
++  /etc must belong to root, and reports must be a folder, not a link.
+diff --git a/usr/share/doc/scanistry/README.md b/usr/share/doc/scanistry/README.md
+index 45dac91..510c8e4 100644
+--- a/usr/share/doc/scanistry/README.md
++++ b/usr/share/doc/scanistry/README.md
+@@ -4,7 +4,11 @@ Scanistry is a local host-security controller for 24/7 background operation. It
+ installs as the native Qt6 desktop build on Debian 12 and 13, Ubuntu 24.04 LTS, 26.04 LTS and 26.10,
+ Linux Mint 22, and LMDE 6 and 7 (amd64).
+ 
+-Release status (5.0-27): a security fix. A local user could make the root quarantine helper move a system file by
++Release status (5.0-28): a security release after a source audit. It closes a way from the unprivileged service
++account to root at the next package upgrade, and fixes monitoring that stopped when the clock was set back, AIDE
++checks any user could hold off, and alerts missed at a log rotation (see CHANGELOG-5.0-28).
++
++5.0-27: a security fix. A local user could make the root quarantine helper move a system file by
+ swapping a folder in their home for a symbolic link while ClamAV scanned it; the helper now refuses a path that
+ changed after it was checked. Also two small hardenings (postinst ownership pass, AIDE lock owner) (see
+ CHANGELOG-5.0-27).
+diff --git a/usr/share/doc/scanistry/changelog.Debian.gz b/usr/share/doc/scanistry/changelog.Debian.gz
+new file mode 100644
+index 0000000000000000000000000000000000000000..21c1f75dfa6a6d428aabb366f4cf5256c340eefb
+GIT binary patch
+literal 372
+zcmV-)0gL`0iwFP!00002|3#7AZrd;nh41qe2fb>yBsKzUD7qgkXuEE}&<^NcfR<^S
+zi!26|oYZeWF2OoMS0cspox>a`NiH_y^4+>#ZLY5{rCg|q`~j2ooWlHRkbYP!fH$~}
+zni+&6&FD-=l!1}i4ifx11f5brQJ880l~XzKOTnJPj(Wzl?~PjaVZh~Ha}ifVr!nf0
+zTjY6cG)h2}w9Al$>OfXSX{!8>^lE)V`6@3MHAzvE)PuUhcG3$`!w!<2tDte+CAQ!1
+z?hytKK6BvMLc0#l3_5Y_O&w}PqR|m9NLs#Ff>Mj;$s|xAP-H6^qvY%@Zj2DMcbkQZ
+zXgU*ZV{{QpJ?9%#Q?@D(WL&ix{?k{t-?onr_dlK<R_DOic#5r~8%L(h4oHV{K5j+~
+zdQ5ozgHEEic*S__D_O1Z{JO!ProTB9eEggK7f*rW;0b>QeoeeYeT_Q~*wmZ%s5dut
+S?H6xrKZ`%xCw^oG0ssJK%dam0
+
+literal 0
+HcmV?d00001
+

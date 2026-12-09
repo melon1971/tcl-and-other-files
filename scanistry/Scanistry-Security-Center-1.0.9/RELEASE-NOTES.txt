@@ -1,0 +1,869 @@
+Scanistry Security Center 1.0.9 (includes everything in 1.0.8)
+
+  sudo apt install ./scanistry-lite_1.0.9-1_all.deb
+Settings, API keys and quarantine are kept. Install it over the old version:
+"complete removal" (purge) deletes settings, keys and quarantine.
+
+Fixed
+- Alerts: suspicious traffic that this computer itself sends, such as malware
+  contacting its operator, is listed now as "Suspicious outgoing traffic". It was
+  hidden when your home network was on the trusted list. Nothing on your own
+  network is blocked because of it.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.8 (includes everything in 1.0.7)
+
+  sudo apt install ./scanistry-lite_1.0.8-1_all.deb
+Settings, API keys and quarantine are kept. Install it over the old version:
+"complete removal" (purge) deletes settings, keys and quarantine.
+
+Fixed
+- AV: a program that is only packed (compressed) is reported, no longer moved to
+  quarantine. Old DOS games could lose their main program this way. Malware in a
+  packed file is still found and moved.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.7 (includes everything in 1.0.6)
+
+  sudo apt install ./scanistry-lite_1.0.7-1_all.deb
+Settings, API keys and quarantine are kept. Install it over the old version:
+"complete removal" (purge) deletes settings, keys and quarantine.
+
+New
+- AV, Overview: a button turns on-access blocking on or off. It is optional and
+  stays off until you turn it on; new files are checked either way. The settings
+  page now calls it "On-access blocking" too.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.6 (includes everything in 1.0.5)
+
+  sudo apt install ./scanistry-lite_1.0.6-1_all.deb
+Settings, API keys and quarantine are kept. Install it over the old version:
+"complete removal" (purge) deletes settings, keys and quarantine.
+
+Fixed
+- Installing the local AI from the Lite tab and the AV tab at the same time
+  interrupted the download of the model. The second one now waits.
+- After a restart, AV said "Real-time protection has stopped" while it was only
+  loading its signatures.
+- The AI page showed a raw error before the AI was installed.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.5 (includes everything in 1.0.4)
+
+  sudo apt install ./scanistry-lite_1.0.5-1_all.deb
+Settings, API keys and quarantine are kept.
+
+New: detection that needs no signatures
+- Ransomware: a program that makes many documents unreadable is frozen. It can
+  do nothing until you press "End program" or "Let it continue". The first
+  files are lost (12 or more), so backups stay necessary.
+- Remote control: a command shell that is connected to another computer.
+- Programs that run only in memory or from a deleted file. ClamAV checks them
+  too, which it could not do before because there was no file.
+- Start-up entries that download and run code, and new SSH login keys.
+- Lite tab: programs that call home at an even pace, data hidden in name
+  look-ups, and searches for a control server. Needs the inline IPS. Only
+  counts are kept, in memory.
+  "Fix it" on such a finding cuts this computer off from that address.
+- The Web Shield tab shows what the browser extension (3.2.0) reports.
+
+Fixed
+- A few slow archives held up the check of every other new file. They now wait
+  in their own queue, and one check takes 60 seconds at most. The AV tab counts
+  checks that were stopped at that limit.
+- Detections and quarantine on the AV tab, and incidents on the Lite tab, could
+  not be read: columns were squeezed and buttons were cut off.
+- Scanistry AV reported Lite's own network rules as malware during the daily
+  update (PUA.Win.Trojan.CVE_2012_0158-25 in suricata.rules): a false alarm.
+- "apt purge" left the scanner's temporary folder behind. If one folder could
+  not be deleted, it also left AV's settings and quarantine.
+
+What these checks cannot see
+- Programs that run for less than 5 seconds may be missed between two looks.
+- A program that calls home to a place with an ordinary name is not reported:
+  mail, updates and chat do the same.
+- Name look-ups inside an encrypted connection (DNS over HTTPS).
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.4 (includes everything in 1.0.3)
+
+  sudo apt install ./scanistry-lite_1.0.4-1_all.deb
+Settings, API keys and quarantine are kept.
+
+New
+- Blocking on access is rebuilt. ClamAV's own blocker checked one file at a
+  time and held up the whole desktop during a long check. It is not used any
+  more. Scanistry's blocker checks 24 files at once, holds only the file that
+  is being checked, and for 6 seconds at most. To use it: AV tab, Protection
+  Settings, "Make programs wait while a file they open is checked".
+
+Fixed (found in a penetration test)
+- A program could still read an infected file if it opened it at the moment of
+  the quarantine.
+- Files in a sandbox that shows a home folder under another name were not
+  checked.
+- Programs of your own account could stop the virus scanner.
+- After a stall, blocking stayed off. It now comes back by itself.
+- The daily rule update of Lite got no next run on computers where it was
+  already running.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.3 (includes everything in 1.0.2)
+
+  sudo apt install ./scanistry-lite_1.0.3-1_all.deb
+
+Fixed
+- Files saved by programs in a sandbox, such as a Flatpak browser, were not
+  checked by the new-file check.
+- The warning "Files are not being scanned" was wrong when only a sandbox
+  caused it.
+- One button less on the Services page: use Turn on AV.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.2
+
+  sudo apt install ./scanistry-lite_1.0.2-1_all.deb
+Settings, API keys and quarantine are kept.
+
+Fixed
+- Scans started from your own account (Scan page, right-click) were refused.
+- Start and Restart on the Services page did not keep AV on after a restart of
+  the computer. An AV that runs during this upgrade is kept on.
+- When blocking on access stalls the computer and is paused, it stays paused
+  after a restart, until you change the AV settings.
+- The daily update of the network rules could stay unscheduled.
+- The virus scanner starts again when a program shuts it down.
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.1
+
+Fixes from a source audit of Lite and AV. Upgrade from 1.0.0:
+  sudo apt install ./scanistry-lite_1.0.1-1_all.deb
+Settings, API keys, quarantine and "AV turned off" are kept.
+
+Most important
+- Quarantine no longer removes a file before its copy is verified and recorded.
+- Files with unusual names could not be quarantined.
+- A file saved while the virus engine was busy or restarting was never checked.
+- A USB stick that was plugged in again could stay unwatched.
+- "Install or repair the local AI" downloaded the 1.5 GB engine again.
+- The AV pages showed old information while AV was turned off.
+
+Changed
+- Files in system folders are reported, not moved to quarantine.
+- scanistry-av-admin quarantine --force asks for the password again.
+- Logs of the inline IPS: /var/log/scanistry-lite-inline
+
+---------------------------------------------------------------------------
+
+Scanistry Security Center 1.0.0
+
+Scanistry Lite and Scanistry AV are one program now, with one installation:
+  sudo apt install ./scanistry-lite_1.0.0-1_all.deb
+
+- Lite's settings are kept. A separate Scanistry AV is replaced and its settings
+  and quarantine are kept.
+- To run without the antivirus: AV tab, Services, Turn off AV. It stays off after
+  restarts and updates. (sudo scanistry-av-admin turn-off)
+- Removing the package removes both. Purging also deletes the settings, the
+  quarantined files and the AI model.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-9
+
+New: one window, Scanistry Security Center, with three tabs at the top:
+Scanistry Lite, Scanistry AV and Scanistry Web Shield. Each has its own
+sections; there is one panel icon. Lite asks for the password when it opens,
+AV at its first change. All parts share one AI engine and one Qwen model.
+
+The local AI no longer looks (or is) downloaded again after a restart.
+
+Fixed
+- After a restart the Local AI page said the model was "not downloaded" until
+  Ollama answered, and asked you to press Install. It now says that it is
+  waiting for the engine, and checks again every 10 seconds.
+- The installer waits for Ollama's answer before it decides that the model is
+  missing, restarts Ollama only when its settings changed, and an interrupted
+  download continues instead of starting from zero.
+
+Removing (purging) both Scanistry Lite and Scanistry AV still deletes the
+model; installing them again then downloads it once (about 5 GB).
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-9_all.deb
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-8
+
+Stops Debian's own Suricata from running hot. Upgrade from 0.9.16-x.
+
+Fixed
+- Debian's suricata.service listens on "eth0" only. On a computer whose
+  network card has another name (eno1, enp3s0, wlp2s0...) it loaded all
+  Suricata rules at 100% of a core, crashed, and was restarted, about every
+  12 seconds around the clock, once Lite had downloaded the rules. It now
+  gives up after 3 tries in 15 minutes.
+- While Lite's inline IPS is on, Debian's Suricata is no longer started at
+  all (it inspected everything a second time). Switching the inline IPS off
+  starts it again.
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-8_all.deb
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-7
+
+Locks the local AI to Lite (pen test S3). Upgrade from 0.9.16-x.
+
+Changed
+- Ollama has no password, so any program on the computer could use it. Lite's
+  firewall table now lets only root, Lite's service account and the ollama
+  account connect to its port; other programs are refused. Typed as a normal
+  user, "ollama run" or "ollama list" is refused too: use "sudo ollama ...".
+- The Local AI page's Test and Analyze buttons now run through the window's
+  administrator session (they ask for the password if the window is locked).
+- The self-test checks that the AI port rule is in place.
+
+Found by a clean-install test
+- With the inline IPS off, Suricata alerts come from Debian's own Suricata,
+  which listens on "eth0" only and fails on most computers (their network
+  card is named ens3, enp3s0, wlp2s0...). Lite now says so at install and in
+  the self-test, with the line to change in /etc/suricata/suricata.yaml.
+  Switching on the inline IPS avoids it.
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-7_all.deb
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-6
+
+Fixes the inline IPS staying off after an upgrade. Upgrade from 0.9.16-x.
+
+Fixed
+- Upgrading could leave the inline IPS stopped: the installer restarted the
+  services it depends on, and each restart restarted it again mid-start until
+  systemd refused to start it. It is now stopped first and started once, at
+  the end. "Restart detection" does the same.
+- A start refused by systemd's start limit is cleared by the installer and by
+  scanistry-lite-admin start.
+- The window says when the inline IPS is switched on but not running, and
+  shows STARTING (not FAILED) while it loads its rules.
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-6_all.deb
+The upgrade starts the inline IPS again if you had it switched on.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-5
+
+Fixes from a local penetration test of 0.9.16-4. Upgrade from 0.9.16-x.
+
+Fixed
+- An unlocked window now asks for the password again before: letting spoofed
+  sources trigger blocks, changing the AI model or its address, and deleting
+  every incident or alert.
+- The window's single-instance socket is now private to your account
+  (another account on the same PC could stop the window and panel icon).
+- The self-test no longer prints a failure hint on a passing check.
+
+Changed
+- verify-release.sh notes a missing signature instead of failing.
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-5_all.deb
+Then quit the app from its panel icon and open it again once.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-4
+
+Downloads no longer cost CPU in the inline IPS. Upgrade from 0.9.16-x.
+
+Fixed
+- The inline IPS handed every packet of every download to Suricata and back
+  (about 17% of a core at 8 MB/s, the same for HTTP and HTTPS). Now each
+  connection goes to Suricata only for its first megabyte; the kernel passes
+  the rest on by itself. In a test with the full rule set a 400 MB download
+  went from 3.5 CPU seconds in Suricata to none, and a signature in the first
+  megabyte still alerted. Works for every protocol, QUIC included.
+
+Changed
+- Connection byte counting is switched on (net.netfilter.nf_conntrack_acct=1,
+  /usr/lib/sysctl.d/60-scanistry-lite.conf). The self-test warns if it is off.
+- Content after a connection's first megabyte is not inspected.
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-4_all.deb
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-3
+
+Lighter on the CPU, quiet at installation, a panel icon straight away, and an
+idle auto-lock. Upgrade from 0.9.16-x.
+
+Fixed
+- The inline IPS used about a third of a CPU core around the clock (one detect
+  thread per CPU, every byte of every connection against the whole rule set).
+  It now uses a quarter of the detect threads, stops inspecting a connection
+  after its TLS/SSH handshake and after the first 1 MB of each stream, and no
+  longer writes a "flow" record per connection. The rules are unchanged.
+- No panel icon after installation until the next login. The installer now
+  starts it in every graphical session, and at login it waits for the panel.
+- The window polled the status and systemctl while only the panel icon showed.
+
+Changed
+- The local AI (about 5 GB) is optional and no longer downloaded at
+  installation. Add it from the Local AI page or: sudo scanistry-lite-admin ai-install
+  An AI that Lite installed before is still kept up to date.
+- Ollama: one request and one model at a time, unloaded 2 minutes after the
+  last label, lower CPU and disk priority than the desktop.
+- An unlocked window locks itself after 5 minutes without use.
+- Changes that weaken protection always ask for the password again, even in
+  an unlocked window: stopping detection, trusting networks, removing the AI,
+  switching blocking or the inline IPS off, weaker thresholds, a different
+  Suricata EVE file or HOME_NET.
+- The default AI model is checked against a digest shipped in the package
+  (before: recorded from the first download). A different model under the
+  same name is not used.
+- Switching the inline IPS on and the self-test warn when the distribution's
+  own suricata.service also runs (a second Suricata doing the same work).
+- verify-release.sh refuses an unsigned release (ALLOW_UNSIGNED=1 for your own build).
+
+Upgrade: sudo apt install ./scanistry-lite_0.9.16-3_all.deb
+Then quit the app from its panel icon and open it again once (the running
+panel icon is the old version).
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.16-1
+
+Fixes the window on a machine where detection runs but the desktop account may
+not read its status, makes Lite one package like Scanistry, and fixes what the
+source audit found. Upgrade from 0.9.15-x.
+
+Fixed
+- The window showed "Detection service not running", "No status file yet",
+  Firewall enforcer PROBLEM, 0 trusted networks and the minimum value in every
+  Detection Settings field while every service was active (Services page: all
+  active). The account was not (yet) allowed to read the status file
+  (scanistry-lite-view; it takes a log-out after the package adds you). Save
+  then failed with "Suricata HOME_NET must contain 1 to 128 networks", and
+  would otherwise have written those minimum values over the real settings.
+  The window now reads the status through its unlocked administrator session
+  (no extra password), shows UNKNOWN while nothing has been read, and refuses
+  to save a form that was never filled from the real settings.
+- The account that ran a desktop Package Installer is now added to
+  scanistry-lite-view too (before: sudo members and sudo's SUDO_USER only).
+- Manual IPv6 network blocks (/48 to /127) were not restored after a reboot.
+- A burst of incidents from many forged sources ran "ss" once per incident in
+  the single detection loop; the hourly cap is checked first and the
+  connection list is cached for 2 seconds.
+- Purging Lite while Scanistry AV uses the same Ollama no longer removes it;
+  the engine and its record are handed to Scanistry AV.
+
+Changed
+- One package, scanistry-lite (no scanistry-lite-gui), so a desktop Package
+  Installer installs the single file and APT pulls in everything: Suricata,
+  nftables, PyQt6, PolicyKit, xdg-utils, and the recommended suricata-update.
+  An installed scanistry-lite-gui is replaced automatically.
+- The Suricata rules are downloaded in the background after installation
+  (while there are none), so the inline IPS can be switched on at once.
+
+Validation: 198 automated tests (18 new), including the session status read,
+the refused save of an unloaded form, the IPv6 manual-block restore with a
+narrower automatic /64 inside it, the cached connection list and the AI engine
+hand-over.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.15-3
+
+Fixes from the first real-machine live test (lite-live-test.py, 16/17 passed).
+
+Fixed
+- Blocks were lost when another tool deleted Lite's firewall table (live test
+  step 13). Every 15 s the daemon compares its recorded blocks with the
+  kernel; with the table gone none were there, so it took each one for an
+  Unblock and forgot it, and the table rebuilt by the 60 s check came back
+  empty. A block missing from the kernel now makes the daemon check the table
+  first: if it was deleted, it is rebuilt at once and every unexpired block is
+  put back (within about 15 s instead of never). A real Unblock is still
+  forgotten as before; if the enforcer cannot be reached, nothing is forgotten.
+- Switching the inline IPS on (and every restart of it) loaded the whole
+  Suricata rule set twice: once for the "suricata -T" safety test, then again
+  to start. The test now runs only when the rules, Suricata itself, its
+  metadata files or Lite's config template changed since the last test that
+  passed (recorded in /var/lib/scanistry-lite-inline/validated.json, root
+  0600). Restarts and reboots load the rules once. The daily rule refresh
+  still tests new rules before restarting the IPS, and that restart then skips
+  the second load. The rule set itself is unchanged.
+
+Validation: 180 automated tests (13 new), including a real-nftables
+reproduction of live test step 13 in a private network namespace (fails on
+0.9.15-2, passes on 0.9.15-3).
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.15-2
+
+Security assessment follow-up and one-password window.
+
+Changed
+- The window asks for the password once, when it opens (your own password as
+  a member of sudo, otherwise root's). Changes then need no password until the
+  window is closed, which locks it; Lock/Unlock is in the header. Behind it is
+  one "scanistry-lite-admin session" helper reading the window's private pipe;
+  every change still runs as its own validated, logged scanistry-lite-admin
+  command, and the session's opening and closing are logged too.
+
+Fixed
+- Another local account could replace the Ollama model under the same name
+  and steer the AI labels. The installer now records the model's digest in
+  /etc/scanistry-lite/ai-pin.json; the daemon and the window refuse a model
+  whose digest changed. "scanistry-lite-admin ai-install" records it again.
+- /run/scanistry-lite/status.json was readable by every account (trusted
+  networks, blocking state, attacker addresses). It is now 0640, group
+  scanistry-lite-view; sudo members and the installing administrator are
+  added (log out and back in once). Others: sudo adduser NAME scanistry-lite-view
+
+Validation: 167 automated tests (28 new), including the network-namespace
+nftables tests run as root.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.15-1
+
+Reliability and lifecycle release. Start, stop, reload, restart and kill were
+each tested against the service files and the code.
+
+Fixed
+- "systemctl reload scanistry-lite" failed (the service had no reload action
+  and the daemon ignored SIGHUP). Reload now re-reads the settings at once and
+  re-checks the firewall table, trusted networks and incident lists. The inline
+  IPS reloads its rules live. scanistry-lite-admin has start, stop and reload.
+- After 8 crashes in 5 minutes systemd stopped restarting detection for good,
+  leaving the machine unprotected while unattended. Restarts now back off up to
+  5 minutes and never give up.
+- If journalctl kept failing, a new one was started four times a second.
+- A ping flood against a long trusted list used the whole CPU (every entry was
+  parsed for every packet). Forged Suricata sources could grow the alert
+  de-duplication map without limit. A Suricata burst of more than 2048
+  records lost the rest silently.
+- The root enforcer now refuses automatic blocks while automatic blocking is
+  off, even if the detector asks (defence in depth).
+- The daily rule refresh tests new rules before restarting the inline IPS.
+- Window: freed single-instance connections; Ctrl-C/SIGTERM quit cleanly.
+
+Validation: 139 automated tests, including the network-namespace nftables
+tests run as root.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.14-1
+
+Dead-code clean-up. Code that only read data written by 0.9.9 and earlier is
+removed: the old "status" field, the old "automatic" AI mode (now read as Off
+if found in a settings file), the filter for old engine-note alert rows, and
+an unused list. Tests for the two display fixes below are back (131 tests).
+The installation manual now says to install both packages with one apt
+command; a desktop Package Installer cannot resolve the pair one file at a
+time.
+
+Also includes the 0.9.12-2 display fixes (dark table header on Overview; Port shown
+for Suricata rows). Scanistry 5 is no longer mentioned in the documentation,
+and the daily rule refresh always runs suricata-update when inline IPS is on.
+Lite works with Scanistry AV and the browser extension as a set.
+
+---------------------------------------------------------------------------
+
+Scanistry Lite 0.9.12-1
+
+A security and clean-up release. Every program that runs as root or reads
+outside data was read in full and checked for vulnerabilities, bugs, unbounded
+memory use, ways to abuse the root parts, the local AI, and cryptography that
+a quantum computer could break. The desktop window was searched for the same
+patterns. Upgrade from 0.9.11-1 (install that first on anything older).
+
+Bugs fixed
+- Trusting two overlapping networks (for example 192.168.0.0/16 and
+  192.168.1.0/24, which "Find and trust my networks" can produce) made nftables
+  refuse the whole trusted list ("conflicting intervals"). At boot the
+  firewall table was then not built and detection did not start; while
+  running, trusted-network changes stopped reaching the firewall. Overlapping
+  and adjacent networks are now merged before they are loaded.
+- Incidents and alerts were stored as JSON cut at 1000 characters. A long
+  Suricata signature together with a long reason and AI error, non-ASCII text
+  (escaped six characters per letter), or Mark solved adding its fields could
+  leave unreadable JSON, and the row vanished at the next restart or Refresh.
+  Rows are no longer cut; every field was already length-limited.
+- An IPv6 address inside a wider manual block (for example a /48) was reported
+  as "not blocked: conflicting intervals"; it now counts as already blocked.
+- selftest's "trusted networks loaded" check compared text, so 10.0.0.0/8
+  passed when only 110.0.0.0/8 was loaded. It now compares networks.
+
+Security
+- The root enforcer never blocks anything this computer contacted in the last
+  hour, but for IPv6 it checked only the probe address while blocking its
+  whole /64, and a /64 given as a network (restored bans) skipped the check.
+  It now checks the whole /64, so a forged probe cannot cut off a server's
+  network this computer is talking to.
+- Administrator password for every change (PolicyKit auth_admin, was
+  auth_admin_keep). Before, for five minutes after a change any program
+  running on the desktop as you could run scanistry-lite-admin silently, for
+  example to trust 0.0.0.0/0.
+- The desktop window shows service status, error messages and addresses as
+  plain text. QLabel guessed rich text from content, so HTML written into the
+  status file by a compromised detection service would have been rendered.
+
+Hardening
+- Root enforcer units: MemoryMax=256M, TasksMax=16, ProtectProc=invisible,
+  RemoveIPC. Detection service: RemoveIPC.
+- Rule refresh and AI installer (both root, with network access) are now
+  sandboxed: NoNewPrivileges, kernel tunables/modules/logs/clock/hostname and
+  control groups protected, no namespaces, realtime or set-uid files, native
+  system calls only, internet/unix/netlink sockets only; the rule refresh
+  also has a read-only /usr, /boot and /etc and no devices.
+  (systemd-analyze security: rule refresh 8.3 -> 5.3, AI installer 9.0 -> 5.9.)
+- The Ollama service Scanistry Lite writes has no capabilities, a private
+  process view, umask 0077 and only internet/unix/netlink sockets
+  (systemd-analyze security 3.1, OK). A unit Scanistry Lite wrote earlier is
+  updated on the next installer run (the package upgrade starts it); an
+  ollama.service written by anyone else is never touched.
+- Purge runs the kept AI remover with python3 -I.
+
+Quantum
+- Nothing in Scanistry Lite uses public-key cryptography: there is no network
+  server and no TLS key. The engine download is accepted only if its SHA-256
+  matches the value built in, and SHA-256 keeps a 128-bit margin against a
+  quantum computer. On Debian 13 (OpenSSL 3.5) the HTTPS download itself
+  already uses the hybrid post-quantum key exchange X25519MLKEM768.
+- tools/make-apt-repo.sh no longer writes MD5 sums into the Release file.
+  OpenPGP signatures (sign-release.sh, make-apt-repo.sh) use whatever key you
+  choose; GnuPG has no post-quantum signature algorithm yet.
+
+AI
+- The AI still only adds labels after the fixed rules have acted; it cannot
+  block, unblock, run commands or change settings. Event fields reach it as
+  quoted JSON with an instruction to ignore instructions inside, its answer
+  must match a fixed schema, and the engine is used only if its port belongs
+  to root or the ollama account. Nothing to fix was found.
+
+Dead code removed
+- preinst (0.9.3 dashboard stop) is gone; postinst no longer cleans up after
+  0.9.2/0.9.3/0.9.7 (inline YAML in /etc, root-owned database files, the TLS
+  directory and dashboard token, config.json.dpkg-dist); the 0.9.3 conffile
+  removal and the Breaks/Replaces for 0.9.7 are gone.
+- The enforcer's 0.9.7 blocked6 migration; scanistry-lite-admin no longer
+  accepts ai_mode "automatic" as new input (a stored one still reads as
+  labelling); an unused table in scanistry-lite-admin.
+
+Validation: 129 automated tests (115 earlier, 14 new in tests/test_0912.py),
+all passing; the nftables tests run in a private network namespace. Not yet
+installed on a real machine.
+
+Scanistry Lite 0.9.11-1
+
+- Maintainer: Scanistry Lite Project <seantmelon1971@gmail.com>. No change in behaviour.
+
+Scanistry Lite 0.9.10-1
+
+Incidents page, rebuilt after Scanistry 5.0-26's Incident timeline
+- Columns Time, Type, Source, Indicator, Severity, State, Seen, Action, with
+  Delete all and Refresh above the table.
+- Per row: Explain, Fix it (only when Scanistry Lite can block the address),
+  Mark solved, Delete.
+- Explain, Fix it and Mark solved open a result window: what happened, what
+  Scanistry Lite did, what you should do; technical details with the
+  incident's action log; Print and Copy as text.
+- States New, Looked at, Fixed, Solved. Repeats of an open incident are folded
+  into it (Seen count); a solved incident is never reopened.
+- Fix it blocks for 30 days (IPv6: the /64) and never blocks local or trusted
+  addresses. Delete removes the incident and its action log; blocks stay.
+
+Alerts page
+- Per row: Block 1 hour and Delete. Delete all and Refresh above the table.
+
+Command line
+- scanistry-lite-admin incident-action ID explain|fix|resolve.
+
+Validation: 115 automated tests.
+
+Scanistry Lite 0.9.9-1
+
+Incidents (like Scanistry)
+- Select an incident to read what happened, what Scanistry Lite did and what you
+  can do, in plain words, with a timeline.
+- Investigate: everything known about the address (trusted, blocked now and for
+  how long, other incidents and alerts, recent traffic and ports).
+- Contain: block the address for good (for IPv6 its /64). Resolve: mark it as
+  handled (the firewall is not changed). Delete, Delete selected, Delete all,
+  Refresh. A Status column shows Open, Blocked or Resolved.
+
+Alerts
+- Refresh, Delete selected and Delete all.
+
+Behind the buttons
+- New scanistry-lite-admin commands: delete-incident, delete-alert,
+  resolve-incident, clear-incidents, clear-alerts. The database is changed as
+  the scanistry-lite account, so its files stay usable by the service; the
+  service reloads within a second; deletions survive restarts; AI labels of
+  deleted rows go too; blocks and trusted networks are never changed; every
+  change is logged with the user's name.
+- Repeat counts ("x16") of collapsed alerts are saved and survive restarts.
+
+Licence and source
+- Scanistry Lite is free software under the GNU GPL version 3 or later
+  (debian/copyright, LICENSE, SPDX headers in every source file).
+- Real Debian source package: scanistry-lite_0.9.9-1.dsc with the upstream
+  tarball (scanistry-lite_0.9.9.orig.tar.xz) and the Debian packaging
+  (scanistry-lite_0.9.9-1.debian.tar.xz), format 3.0 (quilt). Rebuild with
+  dpkg-source -x and dpkg-buildpackage; the tests run during the build and the
+  result is byte-identical.
+
+Validation: 113 automated tests.
+
+Scanistry Lite 0.9.8-1
+
+Alerts (why there were so many)
+- Suricata's own parser notes ("SURICATA ..." signatures, sids 2200000-2299999:
+  Applayer Protocol detection skipped, STREAM FIN out of window, Applayer Wrong
+  direction first Data, UDPv6 invalid checksum) are never listed, whatever
+  severity the rule file gives them. 0.9.7 hid only those marked severity 3+.
+  They are counted on the Services page.
+- Informational Suricata alerts (severity 3-4) that Lite would never block are
+  counted, not listed. Severity 1-2 alerts that were not aimed at this computer
+  are still listed (one row per address and signature per 10 minutes).
+- Inline IPS: checksum validation off. Outgoing packets reach the queue before
+  the network card fills in the checksum, so every one looked "invalid".
+- Rows of these kinds recorded by older versions disappear at the next restart.
+
+Forged sources
+- Replies to connections this computer opened are always accepted, even from a
+  blocked address: a wrongly blocked address can no longer cut off your own
+  outgoing traffic.
+- Never blocked automatically: your DNS servers and gateways, this computer's
+  own addresses (for IPv6 its own /64), and any address it contacted in the last hour (kept in the
+  kernel, sets peers4/peers6).
+- UDP port scans and ping floods (whose sender can be forged) are recorded as
+  incidents and blocked only if you tick "Also block UDP port scans and ping
+  floods". The global ping cap still drops floods.
+
+Blocking
+- Automatic IPv6 blocks cover the attacker's /64. The block set is converted in
+  place on upgrade; existing blocks are kept.
+- Manual blocks and unblocks accept IPv6 networks (/48 to /128). Replacing a
+  manual block is one nft transaction: a refused change leaves the old block.
+  Unblocking an IPv6 address also lifts the /64 block that covers it.
+- Per-source log budget (600/min) in addition to the total (6000/min), so one
+  flood cannot hide other scanners. Probes seen and logged are counted.
+- After "systemctl restart nftables" (which flushes the ruleset) the inline IPS
+  queue rules are put back within a minute along with the table.
+- Inline IPS adds this computer's public addresses to HOME_NET.
+
+Local AI
+- The AI only adds labels to incidents after the rules have acted. It can no
+  longer hold back a block, and a slow or busy AI never weakens protection.
+  The old "Automatic" mode now means "Label".
+- The Ollama engine is pinned to the tested release 0.40.9; it is accepted only
+  if its size and SHA-256 match the values built into the package (no more
+  "latest release" lookups). Package upgrades update an engine Scanistry Lite
+  installed; an engine installed by someone else is left alone.
+- "scanistry-lite-admin ai-remove" removes what the installer added (recorded in
+  /var/lib/scanistry-lite-ai/manifest.json); purging the package does the same.
+
+Administration
+- Every change through scanistry-lite-admin is logged to the journal with the
+  user who made it: journalctl -t scanistry-lite-admin.
+- New "scanistry-lite-admin selftest" checks every service, the firewall table,
+  trusted networks, the status file, inline IPS and the AI on this machine.
+
+Packaging
+- Proper Debian source package (debian/, built with dpkg-buildpackage), and two
+  binary packages: scanistry-lite (services; all a server needs) and
+  scanistry-lite-gui (window and panel icon).
+- /etc/scanistry-lite/config.json is no longer a conffile, so upgrades no longer
+  stop at a dpkg question (which also held back unattended upgrades). Defaults
+  live in /usr/share/scanistry-lite/config.json.default.
+- Units moved to /usr/lib/systemd/system; maintainer scripts use
+  deb-systemd-helper and deb-systemd-invoke (policy-rc.d is respected);
+  changelog.Debian.gz is shipped; policykit-1 alternatives dropped.
+- Release tools: signed checksums (sign-release.sh, verify-release.sh) and a
+  signed APT repository (make-apt-repo.sh), plus ACCEPTANCE-TEST.md.
+
+Validation: 104 automated tests, including the new firewall rules, the set
+migration and manual block/unblock inside a private network namespace.
+
+Scanistry Lite 0.9.7-1
+
+Alerts
+- Suricata's own low-severity parser notes (the "SURICATA ..." signatures, sids
+  2200000-2299999, e.g. "Applayer Protocol detection skipped" on encrypted
+  connections to Cloudflare and others) are no longer listed as Alerts. They mean
+  Suricata could not parse a connection, not that someone attacked. They are counted
+  on the Services page ("Suricata parser notes"). Ones recorded by older versions
+  disappear from the list at the next restart. Severity 1-2 engine events still show.
+- The same Suricata signature from the same address within 10 minutes is one row
+  with a count ("×16") instead of a row per packet.
+
+Validation: 85 automated tests.
+
+Scanistry Lite 0.9.6-1
+
+Fixed
+- With inline IPS on, new outgoing connections timed out. The AI model download
+  failed with "dial tcp ...: i/o timeout", and the rest of the computer was affected
+  the same way. Two causes, both fixed:
+  * Only incoming packets were sent to Suricata, so it never saw a connection's
+    first packet (the outgoing SYN) and treated every flow as broken.
+  * Suricata 7 in IPS mode drops such flows by default (exception policy
+    "drop-flow"). Lite's inline IPS only labels traffic and must never cut a
+    connection on its own, so the config now sets exception-policy: ignore,
+    stream.midstream: yes and stream.drop-invalid: no.
+  Both directions now go to queue 42 (new chain inline_output, loopback excluded,
+  fail-open bypass as before). Upgrading restarts inline IPS with the new rules.
+- The model download retries twice by itself (after 15 s, then 30 s) before it
+  reports a failure.
+
+Validation: 83 automated tests.
+
+Scanistry Lite 0.9.5-1
+
+Fixed
+- Local AI install failed with "HTTP Error 403: rate limit exceeded". The installer
+  asked api.github.com for the latest Ollama release, and GitHub allows only 60 such
+  requests an hour per address. It now reads the release tag from github.com's own
+  redirect and downloads the archive and sha256sum.txt from the release page, which
+  has no such limit. The archive is still accepted only when its SHA-256 matches
+  sha256sum.txt, and also GitHub's digest whenever the API answers. Download
+  progress now uses the server's file size.
+- Inline IPS would not start: "Variable HTTP_SERVERS is not defined". Lite's own
+  Suricata config defined only HOME_NET and EXTERNAL_NET; ET Open rules also use
+  HTTP_SERVERS, SMTP_SERVERS, SQL_SERVERS, DNS_SERVERS, DC_SERVERS and others. All
+  of Suricata's standard address and port groups are now defined (pointing at
+  HOME_NET as Suricata's own default config does).
+- One unsupported rule no longer stops inline IPS. --init-errors-fatal is gone from
+  the test and the service, so Suricata skips the few ET Open signatures it cannot
+  parse, as the system Suricata does. A broken config, or zero rules loaded, still
+  refuses to start; the result line reports how many rules loaded and were skipped.
+- Inline start time limits raised (unit 360 s, window 380 s) so loading the full rule
+  set twice (test, then run) cannot hit the limit on slower machines.
+
+Trusted networks
+- The Firewall & Blocks page shows the networks this computer is on, read from
+  "ip -j addr" (no password). New "Find and trust my networks" button.
+- Turning on automatic blocking now lists your detected networks and offers "Trust
+  them and turn on", "Turn on without" or Cancel, instead of the loopback-only
+  warning. It says plainly that private addresses are never blocked anyway.
+- scanistry-lite-admin trust/untrust take up to 16 networks at once.
+
+Validation: 79 automated tests. Suricata, Qt and the live download are checked on
+the target machine.
+
+Scanistry Lite 0.9.4-1
+
+Window
+- Back to a native Qt 6 window with no web server, in Scanistry's look (same pages:
+  Overview, Incidents, Alerts, Firewall & Blocks, Detection Settings, Local AI,
+  Services, Help). It opens without a password and asks for one (PolicyKit) only
+  when you change something. Changes run in the background, so the window never
+  freezes; edits you have not saved are no longer overwritten by the refresh.
+
+Local AI
+- The package now installs the AI itself: a background job installs the Ollama
+  engine (from Ollama's GitHub release, accepted only when its SHA-256 matches both
+  GitHub's digest and sha256sum.txt) and the qwen3.5:4b model, about 5.5 GB. Ollama
+  runs as its own account on 127.0.0.1 only. Progress and an "Install or repair"
+  button are on the Local AI page. The AI mode stays Off until you choose one.
+
+Removed (dead code after the switch)
+- HTTPS dashboard service (web.py), certificate/token helper (tls.py), TLS policy
+  files and pqmode.py, the settings-broker socket and its units, the web page,
+  distro_support.py, the token command and the broker code in scanistry-lite-admin.
+- Dependencies on python3-pyqt6.qtwebengine, python3-pyqt6.qtwebchannel and openssl.
+- Upgrading from 0.9.3 stops the old web service and broker socket and deletes the
+  old certificate and token.
+
+Validation: 71 automated tests; the window logic was also exercised end to end with
+stand-in Qt objects. The real Qt window and the AI download must be checked on the
+target machine.
+
+Scanistry Lite 0.9.3-2
+
+- Fixed: turning on inline IPS always failed with "Inline IPS is disabled in Scanistry
+  Lite settings". 0.9.3-1 started the Suricata service before saving the switch as on,
+  and the service refuses to run while the switch is off. The switch is now saved first
+  and put back (with the EVE path) if Suricata cannot start.
+- The failure message now shows only the reason from the current attempt, without
+  systemd's own status lines or lines left over from earlier attempts.
+- 64 automated tests.
+
+Scanistry Lite 0.9.3-1
+
+Look
+- Dashboard rebuilt with Scanistry 5.0-26's fonts, colours, buttons, navigation,
+  cards, tables and pills. Desktop window is now PyQt6 + QtWebEngine like Scanistry.
+- New blue shield icon with an "I" (app, panel, and orange panel-alert variant)
+  at every size, so Lite and Scanistry are easy to tell apart.
+- Panel icon starts at login, one icon only, blue while protecting, orange when stopped.
+
+Dashboard (new)
+- Served on https://127.0.0.1:8766 only, like Scanistry. TLS 1.3, pinned certificate,
+  256-bit token read once through pkexec, root settings broker with fixed operations.
+- Post-quantum on OpenSSL 3.5+: hybrid X25519+ML-KEM-768 key exchange only, ML-DSA-65
+  certificate. Classic fallback on older OpenSSL is shown on the dashboard.
+- Pages: Overview, Incidents, Alerts, Firewall & Blocks, Detection Settings, Local AI
+  (engine/model status, test, explain), Services & Security, Help.
+
+Bugs fixed
+- Inline IPS could never start: the nft rule used "queue num 42 options bypass", a
+  syntax error. Now "queue flags bypass to 42"; ownership check updated; a waiting
+  time long enough for full rule sets; early exit if Suricata dies.
+- Inline unit shared /run/scanistry-lite with detection: starting it re-owned the
+  directory and stopping it deleted the live status file. Own runtime directory now.
+- Inline unit failed when /var/lib/suricata did not exist and blocked JIT memory.
+- Enabling inline IPS and failing threw away every other setting saved with it.
+- UDP replies (DNS, QUIC, NTP) were logged as probes, so your own DNS resolver or a
+  website could be "detected" as a UDP port scan and blocked. Only new, host-addressed
+  traffic is logged now.
+- Port-scan thresholds above 256 could never trigger.
+- The GUI ran pkexec every 2 seconds (password prompts every 5 minutes) and froze
+  while saving; settings you were editing were overwritten by the refresh.
+- Journal history was replayed on every restart, counting old events again.
+- Window title duplicated the application name.
+- An unblocked automatic ban came back after a restart.
+- Admin wrote root-owned database files the daemon then could not open.
+- Event retention settings were ignored; blocked-list parsing used fragile regexes.
+- One bad trusted-network entry disabled all trusted networks in the enforcer.
+
+Security
+- Forged log lines: any user could write "SCANISTRY_LITE_..." or fake sshd lines with
+  logger(1) and get any address blocked. Only kernel lines and root/privsep sshd lines
+  count now.
+- SSH user-name injection could redirect a block onto a third-party address.
+- ::ffff:a.b.c.d spellings bypassed trusted-network and private-address checks.
+- Ollama impersonation: a local user could answer on port 11434. The listener must
+  belong to root or the ollama account; no redirects; capped replies.
+- Automatic blocks through the enforcer can no longer be permanent; bool/str
+  durations refused.
+- EVE path limited to /var/log and opened without blocking (FIFO denial of service).
+- Every service sandboxed further: system-call filter, private devices, kernel log/
+  clock/hostname protection, loopback-only or no IP networking, memory/task limits.
+- Status/history bounded everywhere; clean shutdown of journal, AI and web threads.
+
+Removed
+- Pre-0.8 migration code, the unused "status via pkexec" path, the developer
+  patch script and historical pass reports from the package.
+
+Validation: 61 automated tests (parsers, forged input, trackers, policy, AI trust,
+admin/broker, nftables in a private network namespace, HTTPS dashboard with PQ TLS),
+systemd-analyze verify. Live desktop/QtWebEngine behaviour must be checked on the
+target machine.
