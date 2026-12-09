@@ -1,0 +1,24 @@
+--- Duck Hunt v2.11.20160411 - Database containing user datas and statistics ---
+--- structure: #chan1 {player1 {gun jammed current_ammo_clip remaining_ammo_clips xp ducks_shot missed_shots empty_shots humans_shot wild_shots bullets_received deflected_bullets deaths confiscated_weapons jammed_weapons best_time cumul_reflex_time nick items golden_ducks} player2 {...}} #chan2 {...}
+---			gun: 1 = armed, 0 = temp. unarmed, -1 = perm. unarmed.
+---			jammed: Can be 1 or 0, whether the gun is jammed or not.
+---			current_ammo_clip: Remaining ammo in the gun (-1 = unlimited).
+---			remaining_ammo_clips: Remaining chargers (-1 = unlimited).
+---			xp: Experience points.
+---			ducks_shot: Number of ducks shot.
+---			missed_shots: Number of missed shots (includes hunting accidents).
+---			empty_shots: Number of shots tried without any ammo in the gun.
+---			humans_shot: Number of users hit by accident.
+---			wild_shots: Number of shootings with no duck in the area.
+---			bullets_received: Number of times hit by accident.
+---			deflected_bullets: Number of accidental shots deflected towards another user.
+---			deaths: Number of times the user has been killed in a hunting accident.
+---			confiscated_weapons: Number of confiscated weapons.
+---			jammed_weapons: Number of jammed guns.
+---			best_time: Best time to take down a duck. (-1 = not yet initialized)
+---			cumul_reflex_time: Cumulated reflex time.
+---			nick: User nick in the original character case.
+---			items : Special items owned by the player.
+---			golden_duck_shot: Number of golden ducks shot.
+---			last_activity: Date on which the player has been active for the last time.
+---
