@@ -1,0 +1,35 @@
+Scanistry 5.0-29
+
+Fixes from a VM attack test of 5.0-28 (62 attacks: the service account, an ordinary local user, a stolen dashboard
+token and outside addresses). Everything else held. No setting, API key or password in scanistry.conf is touched,
+and scanistry.conf is not replaced (it is a conffile). No new package is needed.
+
+AIDE report: changes to important files were called "explained" (fixed)
+- The report explains a changed file when the setup script of a package updated since the last snapshot writes it.
+  It looked for the file's whole path anywhere in the script, or for its folder anywhere and its name as a word
+  anywhere. Scanistry's own postinst mentions "/" and "/etc" and words such as root, profile, passwd and group, so
+  after any Scanistry install or update a change to /etc/profile (read at every login), /etc/passwd, /etc/group,
+  /root or a top-level folder (/etc, /usr, /bin, /boot) was shown as information, "nothing to fix", instead of a
+  warning.
+- Now the path must appear as a path of its own (/etc/profile.d is not /etc/profile) or as the folder of a longer
+  path the script names; folder plus name counts only below the top level (/etc/apparmor.d, not / or /etc); and a
+  setup script never explains the account database, the top-level folders, /etc/profile, /etc/bash.bashrc,
+  /etc/environment, /etc/ld.so.preload, /etc/sudoers, /etc/crontab, /etc/rc.local, /etc/security/pam_env.conf,
+  /etc/login.defs or /etc/securetty. The account database keeps its own explanation from the system log.
+- This also made 2 checks of tests/test_broker_rules.py fail on any machine with Scanistry installed.
+
+Dashboard: a local user could keep it from answering (fixed)
+- The dashboard has 32 worker slots. Any local user could open idle connections to 127.0.0.1 and send nothing:
+  each one held a slot for 30 seconds, and new connections, the owner's included, were closed at once.
+- When every slot is taken, a new connection now frees the slot of the oldest connection that has sent nothing
+  for at least a second. A real client sends its request within milliseconds, so it is never the one dropped.
+  In the test the owner is answered within 3 seconds with 80 idle connections open and more arriving.
+
+Tests
+- tests/test_broker_rules.py: "deny a /8" used 10.0.0.0/8, which is on the own network and has been refused since
+  5.0-20 (correctly). It now blocks a public /8 and checks that 10.0.0.0/8 is refused.
+- tests/test_aide_505.py loads the two new names it needs.
+- New: tests/test_5029.py. 16 of its 40 checks fail on 5.0-28.
+
+Upgrading: sudo apt install ./scanistry_5.0-29_amd64.deb
+- The service restarts once.

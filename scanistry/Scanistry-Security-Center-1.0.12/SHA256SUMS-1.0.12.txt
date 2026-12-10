@@ -1,0 +1,16 @@
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
+f95035298de4993130c4170c367479c166199cda3861430ef2160429b6fe3cf7  RELEASE-NOTES.txt
+eb44ab3fa6f4785789c5b2fae265fc17e63ab777e22ba23d0e1b56b4874c554d  scanistry-lite_1.0.12-1_all.deb
+6953c68f60d678e1530578d04b06ee8aaefaf9e87d7e8fbb4e5e9b2ee3c2621b  scanistry-pw-mgr_1.2.0-1_all.deb
+2b7e1ec4e335d82d611c7d0820121ec68ee27c3a8a95d80277a25acf368df40b  scanistry-web-shield-3.4.0-firefox.xpi
+e4c9e692c94b5b4eeff6be7f948a835e105e218a4722217a6a3599b94d4dfbe0  scanistry-web-shield_3.4.0-1_all.deb
+e49bbfa3a5ccbb15fc1ed438157394f470d5bd6572910988d5d889c3d84bc4ba  source/scanistry-lite_1.0.12-1.debian.tar.xz
+8a2d528632177cab5954d645b98b1df5b527badc1d8e88f65448cb1c8faeb118  source/scanistry-lite_1.0.12-1.dsc
+8078b631c5adab0b306b5156728b82f01c190d4e2e387f870e35e0e9406db2c1  source/scanistry-lite_1.0.12.orig.tar.xz
+406ba64ebc30463773234cf13d69fa93c1335510c4ef2694dcd90af8c7cc1dcc  source/scanistry-pw-mgr_1.2.0-1.debian.tar.xz
+210cc40e9d7c9bcad431f05db129928ba204b8f87a840d3910db25bc0d8b69c0  source/scanistry-pw-mgr_1.2.0-1.dsc
+01dac2d164ec712ec5c0b3425d71501d12871816426ed70a730e6e60a36952e5  source/scanistry-pw-mgr_1.2.0.orig.tar.xz
+dc6d84c8d649c92a8152cc59f796e4bd5897326d1bb51bcb8071c1a5d54802ad  source/scanistry-web-shield_3.4.0-1.debian.tar.xz
+67f9698d127e3b9677ca9d53d5dc7f128a6c5349715aacbcd1895be8799aea37  source/scanistry-web-shield_3.4.0-1.dsc
+bb9aefea9d30ad194c58b1e0bfce784f407d7eaa539afe4e6b1b3c2db6ccc36c  source/scanistry-web-shield_3.4.0.orig.tar.xz
+fc0ff9d399afc765d9ff0e113734d172e903519ec938fc3be604752b9ad827b8  verify-release.sh

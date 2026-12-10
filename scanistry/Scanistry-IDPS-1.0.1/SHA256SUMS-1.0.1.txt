@@ -1,0 +1,7 @@
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
+fb758b431fe79271b6b7c4226044aa750559c930ef633a83802f8e42eeac58e1  RELEASE-NOTES.txt
+349198c1d00df80bc4cc05ac4444430e8201600b385746bfafc279b2539d4f82  scanistry-idps_1.0.1-1_all.deb
+2d90d1c345c1626a5b419e8dc7e9067f9e4089a9641fc4d40b375ba51e5c8a87  source/scanistry-idps_1.0.1-1.debian.tar.xz
+feb835d12defef7e3c0dcfe74cf3bf19c3f452767c95ea6caf8db01334b05b5d  source/scanistry-idps_1.0.1-1.dsc
+055c4e9476a2acf8e6021cfbfe95065af38a78d9320f96eacba11aa7679ba749  source/scanistry-idps_1.0.1.orig.tar.xz
+fc0ff9d399afc765d9ff0e113734d172e903519ec938fc3be604752b9ad827b8  verify-release.sh

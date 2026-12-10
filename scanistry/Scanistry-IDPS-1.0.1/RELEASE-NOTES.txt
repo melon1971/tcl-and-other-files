@@ -1,0 +1,6 @@
+Scanistry IDPS 1.0.1
+
+  sudo apt install ./scanistry-idps_1.0.1-1_all.deb
+
+Only new icons (the Scanistry eye with "SI"). Everything else as 1.0.0.
+IDPS and Security Center cannot be installed together (installing IDPS removes Security Center, including its antivirus).

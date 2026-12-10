@@ -1,0 +1,439 @@
+diff --git a/DEBIAN/control b/DEBIAN/control
+index 08f4336..b3af9ed 100644
+--- a/DEBIAN/control
++++ b/DEBIAN/control
+@@ -1,8 +1,8 @@
+ Package: scanistry
+-Version: 5.0-28
++Version: 5.0-29
+ Architecture: amd64
+ Maintainer: Scanistry Project <seantmelon1971@gmail.com>
+-Installed-Size: 1392
++Installed-Size: 1398
+ Depends: python3 (>= 3.10), adduser, passwd, ufw, aide, lynis, debsecan, rkhunter, clamav, clamav-daemon, clamav-freshclam, tshark, tcpdump, iproute2, procps, lsof, net-tools, apt, nftables, ca-certificates, pkexec | policykit-1, polkitd | policykit-1, sudo, unattended-upgrades, openssl, python3-pyqt6, python3-pyqt6.qtwebengine, rsyslog, xdg-utils, libnotify-bin, suricata, apparmor-utils, libcap2-bin
+ Recommends: suricata-update, aide-common
+ Suggests: polkit-kde-agent-1 | lxqt-policykit | mate-polkit | xfce-polkit | lxpolkit | polkit-gnome | policykit-1-gnome | pantheon-agent-polkit, gnome-shell-extension-appindicator, xfce4-notifyd | notification-daemon | mako-notifier | dunst
+diff --git a/DEBIAN/md5sums b/DEBIAN/md5sums
+index 0447bc8..a3177ec 100644
+--- a/DEBIAN/md5sums
++++ b/DEBIAN/md5sums
+@@ -20,7 +20,7 @@ b1e4d40740d56db081b0eca4bf383646  usr/lib/scanistry/scanistry-state-dirs
+ 3e86b14904a30bbf8130af8d147c8ada  usr/lib/scanistry/scanistry-suricata-setup
+ 1931aada783faa0869ddb39297f531b1  usr/lib/scanistry/scanistry-tls
+ 562e5da6c1550af9207942682ff81463  usr/lib/scanistry/scanistry-uninstall
+-a772f564c27921a6a9e3a9e1adadb10e  usr/lib/scanistry/scanistry.py
++7673c1f672da68b4c4896ddc6ac3fe8e  usr/lib/scanistry/scanistry.py
+ fe234a175ac3697a2c278b75f9c80e67  usr/lib/tmpfiles.d/scanistry-aide.conf
+ 2b86c34a3dc9c3203da0e7e546d8df90  usr/share/applications/scanistry.desktop
+ 1ea6e362e8a60cc27f72fac38fabe11a  usr/share/doc/scanistry/CHANGELOG-4.0.10
+@@ -88,6 +88,7 @@ b4051ac51f2b4ef8d59381fbe9d19cac  usr/share/doc/scanistry/CHANGELOG-5.0-15
+ 2919d1b699230e0ed6c485657f81fd98  usr/share/doc/scanistry/CHANGELOG-5.0-26
+ a75f1a7a5f2c59082b713539062078e4  usr/share/doc/scanistry/CHANGELOG-5.0-27
+ 8e86d442fdf10168da944f1059de6c42  usr/share/doc/scanistry/CHANGELOG-5.0-28
++8d72c180ec46574891a00e76201641f7  usr/share/doc/scanistry/CHANGELOG-5.0-29
+ d35f0746556a2c556043012179fe9c6e  usr/share/doc/scanistry/CHANGELOG-5.0-3
+ dd9d7fe595af1d439b3d789283048069  usr/share/doc/scanistry/CHANGELOG-5.0-5
+ 2c0cfe0f050d0ee5a26b64be19d68411  usr/share/doc/scanistry/CHANGELOG-5.0-6
+@@ -95,8 +96,8 @@ dd9d7fe595af1d439b3d789283048069  usr/share/doc/scanistry/CHANGELOG-5.0-5
+ 587bf78785818130983130cad58b624d  usr/share/doc/scanistry/CHANGELOG-5.0-8
+ 5f5dd227740def0a332dbff9d3eb16a3  usr/share/doc/scanistry/CHANGELOG-5.0-9
+ 18463696330af3876043396c07ec230a  usr/share/doc/scanistry/README.Debian
+-1384d7e35d68e69e036cd46add8781e0  usr/share/doc/scanistry/README.md
+-e2ebe9b0939e9092c04b41ae90dfdbdb  usr/share/doc/scanistry/changelog.Debian.gz
++353739653e20e9ea999a600a7629d2ff  usr/share/doc/scanistry/README.md
++116ecf539b98130fe17c6f62bb762e4b  usr/share/doc/scanistry/changelog.Debian.gz
+ a2e82ec94fadf2c7bd9f06273fa3d32d  usr/share/doc/scanistry/copyright
+ 67b1969c599ebccbac8fa0e3ab2a9cce  usr/share/icons/hicolor/128x128/apps/scanistry-tray-alert.png
+ 42c418e927b4a30c4f0c5702fe1efa29  usr/share/icons/hicolor/128x128/apps/scanistry-tray.png
+diff --git a/tests/README b/tests/README
+index 09a591e..c0f2864 100644
+--- a/tests/README
++++ b/tests/README
+@@ -175,3 +175,12 @@ test_5028.py PATH/scanistry.py
+     unit; the request limit; approval for services Scanistry does not manage; a clock set back; a program named "aide";
+     names with a line break; Suricata's log rotation; the fallback firewall's approval; exit codes; captures without
+     packets; quarantine with too little space or an unwritable record; the dashboard port. 22 checks fail on 5.0-27.
++
++
++test_5029.py PATH/scanistry.py [PATH/DEBIAN/postinst]
++    5.0-29: the AIDE report's setup-script match. Scanistry's own postinst (and a script that mentions "/" or "/etc"
++    and words like root, profile, passwd, group) must not explain /root, /etc/profile, /etc/passwd, /etc/group, the
++    top-level folders or the files every login reads; files a script really names still are. The dashboard, plain and
++    TLS: with 80 idle connections open, and while more keep arriving, the owner is answered within 3 s, and a slow
++    client that sent its request line is not dropped. No root needed (temporary folders and local ports only).
++    16 of its 40 checks fail on 5.0-28.
+diff --git a/tests/test_5029.py b/tests/test_5029.py
+new file mode 100644
+index 0000000..3723e81
+--- /dev/null
++++ b/tests/test_5029.py
+@@ -0,0 +1,127 @@
++#!/usr/bin/python3
++"""5.0-29. No root needed; nothing on the system is touched (temporary folders and local ports only).
++Usage: test_5029.py path/to/scanistry.py [path/to/DEBIAN/postinst]
++
++1. AIDE: Scanistry's own postinst (and any setup script that mentions "/" or "/etc" and common words) no
++   longer "explains" changes to /root, /etc/profile, /etc/passwd, /etc/group or the top-level folders.
++   Files a script really names are still explained.
++2. Dashboard: a local user who opens 80 connections and sends nothing no longer keeps the owner out. Plain
++   and TLS (with the deferred handshake the real server uses). A slow client that has sent its request line
++   is not dropped."""
++import sys, os, time, socket, ssl, tempfile, threading, subprocess, importlib.util, http.client
++from pathlib import Path
++os.environ['SCANISTRY_INPROCESS_BROKER'] = '1'
++spec = importlib.util.spec_from_file_location('scanistry_5029', sys.argv[1]); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
++postinst = sys.argv[2] if len(sys.argv) > 2 else str(Path(sys.argv[1]).resolve().parents[3] / 'DEBIAN' / 'postinst')
++F = []; P = [0]
++def check(name, ok, detail=''):
++    print(('PASS  ' if ok else 'FAIL  ') + name + (f'  ({detail})' if detail and not ok else ''))
++    if ok: P[0] += 1
++    else: F.append(name)
++
++# ---------------------------------------------------------------- 1. AIDE setup-script matcher
++with tempfile.TemporaryDirectory() as d:
++    info = Path(d)
++    (info / 'scanistry.postinst').write_text(open(postinst, errors='replace').read())
++    (info / 'loose.postinst').write_text('# runs as root on / and /etc\nchown root:root /etc/foo.d\n'
++                                         'echo "the apparmor profile, passwd and group files" >/dev/null\n'
++                                         'cp x /etc/profile.d/loose.sh\nmkdir -p /usr/share/loose\n')
++    (info / 'real.postinst').write_text('APPARMOR_DIR="$ROOT/etc/apparmor.d"\nPROFILE_NAME="real"\n'
++                                        'printf x > /etc/real/real.conf\nsed -i s/a/b/ /etc/default/real\n')
++    m._DPKG_INFO = d; m._AIDE_SCRIPT_CACHE.clear()
++    w = lambda p, pk=('scanistry', 'loose', 'real'): m._aide_script_writer(p, list(pk))
++    for p in ('/root', '/etc', '/usr', '/bin', '/boot', '/', '/etc/profile', '/etc/passwd', '/etc/group', '/etc/shadow',
++              '/etc/gshadow', '/etc/bash.bashrc', '/etc/environment', '/etc/ld.so.preload', '/etc/sudoers', '/etc/crontab',
++              '/root/.ssh/authorized_keys', '/root/.bashrc', '/etc/ssh/sshd_config', '/etc/pam.d', '/usr/bin/sudo'):
++        check(f'AIDE: no setup script explains {p}', w(p) == '', w(p))
++    check('AIDE: /etc/profile.d/loose.sh named in a script is explained', w('/etc/profile.d/loose.sh') == 'loose')
++    check('AIDE: /etc/profile.d (its folder) is explained', w('/etc/profile.d') == 'loose')
++    check('AIDE: a script naming /etc/profile.d/x does not explain /etc/profile', w('/etc/profile', ['loose']) == '')
++    check('AIDE: /usr/share/loose named in a script is explained', w('/usr/share/loose') == 'loose')
++    check('AIDE: AppArmor profile by folder and name is still explained', w('/etc/apparmor.d/real') == 'real')
++    check('AIDE: a file named in full is still explained', w('/etc/real/real.conf') == 'real' and w('/etc/default/real') == 'real')
++    check('AIDE: a name in the script but in another folder does not count', w('/etc/cron.d/real') == '')
++    check("AIDE: Scanistry's own files are still explained by its postinst",
++          w('/etc/tmpfiles.d/scanistry-aide.conf', ['scanistry']) == 'scanistry' and w('/etc/scanistry', ['scanistry']) == 'scanistry')
++    check('AIDE: a trailing slash changes nothing', w('/root/') == '' and w('/etc/real/real.conf/') == 'real')
++    m._DPKG_INFO = '/var/lib/dpkg/info'; m._AIDE_SCRIPT_CACHE.clear()
++
++# ---------------------------------------------------------------- 2. idle connections
++def serve(tls):
++    srv = m.BoundedThreadingHTTPServer(('127.0.0.1', 0), m.Handler, tls_context=tls)
++    threading.Thread(target=srv.serve_forever, daemon=True).start()
++    return srv, srv.server_address[1]
++
++def owner_request(port, tls, timeout=6):
++    t0 = time.monotonic()
++    try:
++        if tls:
++            ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
++            c = http.client.HTTPSConnection('127.0.0.1', port, timeout=timeout, context=ctx)
++        else:
++            c = http.client.HTTPConnection('127.0.0.1', port, timeout=timeout)
++        c.request('GET', '/api/health', headers={'Host': f'127.0.0.1:{m.CFG["port"]}'})
++        st = c.getresponse().status; c.close()
++        return st, round(time.monotonic() - t0, 2)
++    except Exception as e:
++        return f'{type(e).__name__}', round(time.monotonic() - t0, 2)
++
++def flood(port, n=80):
++    held = []
++    for _ in range(n):
++        try: held.append(socket.create_connection(('127.0.0.1', port), timeout=3))
++        except OSError: break
++    return held
++
++with tempfile.TemporaryDirectory() as d:
++    key, crt = os.path.join(d, 'k.pem'), os.path.join(d, 'c.pem')
++    r = subprocess.run(['openssl', 'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256', '-nodes', '-days', '1',
++                        '-subj', '/CN=127.0.0.1', '-keyout', key, '-out', crt], capture_output=True)
++    tctx = None
++    if r.returncode == 0:
++        tctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); tctx.load_cert_chain(crt, key)
++    for label, tls in (('plain', None), ('TLS', tctx)):
++        if label == 'TLS' and tls is None:
++            print('skip  TLS checks (openssl could not make a test certificate)'); continue
++        srv, port = serve(tls)
++        st, dt = owner_request(port, tls)
++        check(f'{label}: the owner is answered normally', st in (401, 200), st)
++        held = flood(port)
++        time.sleep(1.3)
++        st, dt = owner_request(port, tls)
++        check(f'{label}: with 80 idle connections open, the owner is still answered', st in (401, 200), f'{st} after {dt}s')
++        check(f'{label}: and quickly (under 3 s)', isinstance(st, int) and dt < 3, f'{dt}s')
++        # keep flooding while asking: every 0.1 s a new idle connection
++        stop = threading.Event()
++        def keep():
++            while not stop.is_set():
++                held.extend(flood(port, 4)); time.sleep(0.1)
++        th = threading.Thread(target=keep, daemon=True); th.start()
++        time.sleep(1.2)
++        res = [owner_request(port, tls) for _ in range(5)]
++        stop.set(); th.join()
++        check(f'{label}: answered 5 times out of 5 while idle connections keep arriving', all(s in (401, 200) for s, _ in res), res)
++        # a slow client that already sent its request line is at work, not idle
++        for s in held:
++            try: s.close()
++            except OSError: pass
++        held = []; time.sleep(1.5)
++        try:
++            slow = socket.create_connection(('127.0.0.1', port), timeout=10)
++            if tls:
++                cctx = ssl.create_default_context(); cctx.check_hostname = False; cctx.verify_mode = ssl.CERT_NONE
++                slow = cctx.wrap_socket(slow, server_hostname='127.0.0.1')
++            slow.sendall(b'GET /api/health HTTP/1.0\r\n')
++            time.sleep(0.3)
++            held.extend(flood(port)); time.sleep(1.5); held.extend(flood(port, 40)); time.sleep(0.5)
++            slow.sendall(f'Host: 127.0.0.1:{m.CFG["port"]}\r\n\r\n'.encode()); data = slow.recv(64)
++        except OSError as e: data = repr(e).encode()
++        check(f'{label}: a slow client that sent its request line is not dropped', data.startswith(b'HTTP/1.'), data[:40])
++        for s in held:
++            try: s.close()
++            except OSError: pass
++        try: slow.close()
++        except Exception: pass
++        srv.shutdown(); srv.server_close()
++
++print(f'{P[0]} passed, {len(F)} failed'); sys.exit(1 if F else 0)
+diff --git a/tests/test_aide_505.py b/tests/test_aide_505.py
+index 3899a3d..34e3bb8 100644
+--- a/tests/test_aide_505.py
++++ b/tests/test_aide_505.py
+@@ -34,7 +34,8 @@ def check(name, cond, detail=''):
+     else: failed += 1; print('FAIL', name, detail)
+ 
+ NAMES = ('_aide_derived_from', '_alternatives_known', '_AIDE_SCRIPT_CACHE', '_DPKG_INFO', '_aide_script_writer', 'glob_escape',
+-         '_AIDE_SELF_BACKUP', '_aide_scanistry_file', '_AA_CLAMD_LOCAL', '_AIDE_HOME_STARTUP', '_aide_home_what')
++         '_AIDE_SELF_BACKUP', '_aide_scanistry_file', '_AA_CLAMD_LOCAL', '_AIDE_HOME_STARTUP', '_aide_home_what',
++         '_AIDE_NEVER_BY_SCRIPT', '_AIDE_ACCOUNT_FILES')
+ code = take(*NAMES)
+ ns = {'re': re, 'os': os, 'Path': Path}
+ exec(code, ns)
+diff --git a/tests/test_broker_rules.py b/tests/test_broker_rules.py
+index 5f28414..b6c0e83 100644
+--- a/tests/test_broker_rules.py
++++ b/tests/test_broker_rules.py
+@@ -77,7 +77,9 @@ refused('bool must be a bool', 'job.quarantine_restore', qid='0123456789abcdef',
+ for bad in ('0.0.0.0/0', '10.0.0.0/7', '::/0', '2001:db8::/15', '1.2.3.4; rm -rf /', '-h', '1.2.3.4 any', ''):
+     refused(f'deny {bad!r}', 'fw.ufw.deny', target=bad)
+     refused(f'nft add {bad!r}', 'fw.nft.add', target=bad)
+-runs('deny a /8', 'fw.ufw.deny', 'ufw insert 1 deny from 10.0.0.0/8', target='10.0.0.0/8')
++# 5.0-29: 10.0.0.0/8 is on the own network (allow_ips) and has been refused since 5.0-20; a public /8 runs.
++runs('deny a /8', 'fw.ufw.deny', 'ufw insert 1 deny from 11.0.0.0/8', target='11.0.0.0/8')
++refused('deny a /8 of the own network (allow_ips)', 'fw.ufw.deny', target='10.0.0.0/8')
+ runs('deny /32 is canonicalised', 'fw.ufw.deny', 'ufw insert 1 deny from 203.0.113.9', target='203.0.113.9/32')
+ runs('deny IPv6', 'fw.nft.add', 'nft add element inet scanistry blocked6 { 2001:db8::/32 }', target='2001:db8::/32')
+ runs('undeny allows any valid net', 'fw.ufw.undeny', 'ufw delete deny from 0.0.0.0/0', target='0.0.0.0/0')
+diff --git a/usr/lib/scanistry/scanistry.py b/usr/lib/scanistry/scanistry.py
+index f52a7ed..d70f859 100755
+--- a/usr/lib/scanistry/scanistry.py
++++ b/usr/lib/scanistry/scanistry.py
+@@ -80,7 +80,7 @@ if ROLE=='web' and os.geteuid()==0 and not ({'--broker-verbs','--help','-h'}|_AP
+     _drop_privileges()
+ 
+ APP='scanistry'
+-VERSION_FALLBACK='5.0-28'
++VERSION_FALLBACK='5.0-29'
+ 
+ def _installed_version():
+     try:
+@@ -3489,12 +3489,25 @@ def _alternatives_known(name):
+ 
+ # Files a package's setup script writes (5.0-5): a script of a package changed since the snapshot names
+ # the file, or names both its folder and its file name (APPARMOR_DIR=/etc/apparmor.d, PROFILE_NAME=x).
++# 5.0-29: the match was a plain substring and word search over the whole script, so a script that mentioned
++# "/" or "/etc" anywhere and the word "root", "profile", "passwd" or "group" anywhere else (Scanistry's own
++# postinst does) "explained" changes to /root, /etc/profile, /etc/passwd and /etc/group. Now:
++#  - the full path must appear as a path of its own (not as the start of a longer name: /etc/profile.d is not
++#    /etc/profile), or as a folder of a longer path the script names;
++#  - folder plus name only for a folder below the top level (/etc/apparmor.d, not / or /etc);
++#  - never for the account database, the top-level folders, and the files every login or every program reads.
+ _AIDE_SCRIPT_CACHE={}
+ _DPKG_INFO='/var/lib/dpkg/info'
++_AIDE_NEVER_BY_SCRIPT={'/etc/profile','/etc/bash.bashrc','/etc/environment','/etc/ld.so.preload','/etc/sudoers',
++                       '/etc/crontab','/etc/rc.local','/etc/security/pam_env.conf','/etc/login.defs','/etc/securetty'}
+ def _aide_script_writer(p,pkgs):
++    p=p.rstrip('/') or '/'
+     folder,name=os.path.dirname(p),os.path.basename(p)
+     if not name or len(name)<3: return ''
++    if p.count('/')<=1 or p in _AIDE_NEVER_BY_SCRIPT or p in _AIDE_ACCOUNT_FILES: return ''
++    whole=re.compile(re.escape(p)+r'(?![A-Za-z0-9_.-])')
+     word=re.compile(r'(?<![A-Za-z0-9_.-])'+re.escape(name)+r'(?![A-Za-z0-9_-])')
++    infolder=re.compile(re.escape(folder)+r'(?![A-Za-z0-9_.-])') if folder.count('/')>=2 else None
+     for pkg in pkgs:
+         text=_AIDE_SCRIPT_CACHE.get(pkg)
+         if text is None:
+@@ -3506,7 +3519,7 @@ def _aide_script_writer(p,pkgs):
+                     except OSError: pass
+             text=_AIDE_SCRIPT_CACHE[pkg]='\n'.join(parts)
+         if not text: continue
+-        if p in text or (folder in text and word.search(text)): return pkg
++        if whole.search(text) or (infolder is not None and infolder.search(text) and word.search(text)): return pkg
+     return ''
+ 
+ def glob_escape(x):
+@@ -8132,6 +8145,9 @@ class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+     def __init__(self,*args,tls_context=None,**kwargs):
+         super().__init__(*args,**kwargs)
+         self._slots=threading.BoundedSemaphore(self.max_workers)
++        # 5.0-29: connections that have not sent their request line yet, oldest first (see process_request).
++        self._waiting={}
++        self._waiting_lock=threading.Lock()
+         if tls_context is not None:
+             # Wrap the listening socket. The handshake is deferred to the first read, which
+             # happens in the worker thread under Handler.timeout, so a client that connects and
+@@ -8147,14 +8163,42 @@ class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+             return
+         super().handle_error(request,client_address)
+ 
++    # 5.0-29: any local user could open 64 connections and send nothing. Each one held a worker slot for
++    # Handler.timeout (30 s), new connections were closed at once, and the owner's window got no answer for
++    # as long as that went on. Now a new connection that finds every slot taken frees the slot of the oldest
++    # connection that has waited at least _IDLE_EVICT_AGE seconds without sending a request line. A real
++    # client sends its request within milliseconds of connecting, so it is never the one dropped; a client
++    # that sends nothing is.
++    _IDLE_EVICT_AGE=1.0
++    def _note_waiting(self,request):
++        with self._waiting_lock: self._waiting[id(request)]=(request,time.monotonic())
++    def _note_working(self,request):
++        with self._waiting_lock: self._waiting.pop(id(request),None)
++    def _evict_idle(self):
++        now=time.monotonic(); victim=None
++        with self._waiting_lock:
++            for k,(req,t) in self._waiting.items():
++                if now-t>=self._IDLE_EVICT_AGE: victim=req; del self._waiting[k]; break
++        if victim is None: return False
++        try: socket.socket.shutdown(victim,socket.SHUT_RDWR)   # the worker's read returns; it ends and frees its slot
++        except OSError: pass
++        return True
++
+     def process_request(self,request,client_address):
+         if not self._slots.acquire(blocking=False):
+-            try: request.close()
+-            except Exception: pass
+-            return
++            got=False; deadline=time.monotonic()+1.5
++            while not got and time.monotonic()<deadline:
++                self._evict_idle()
++                got=self._slots.acquire(timeout=0.25)
++            if not got:
++                try: request.close()
++                except Exception: pass
++                return
++        self._note_waiting(request)
+         try:
+             super().process_request(request,client_address)
+         except Exception:
++            self._note_working(request)
+             self._slots.release()
+             raise
+ 
+@@ -8162,6 +8206,7 @@ class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+         try:
+             super().process_request_thread(request,client_address)
+         finally:
++            self._note_working(request)
+             self._slots.release()
+ 
+ class Handler(BaseHTTPRequestHandler):
+@@ -8172,6 +8217,11 @@ class Handler(BaseHTTPRequestHandler):
+     # this long instead of waiting forever.
+     timeout=30
+     def log_message(self,*args): pass
++    def parse_request(self):
++        # 5.0-29: the request line has arrived, so this connection is at work, not idle (see BoundedThreadingHTTPServer).
++        note=getattr(self.server,'_note_working',None)
++        if note is not None: note(self.request)
++        return super().parse_request()
+     def auth(self):
+         # Valid credentials are always accepted, even during a burst of failures: otherwise any local user
+         # could lock the administrator out of the dashboard just by sending wrong tokens.
+diff --git a/usr/share/doc/scanistry/CHANGELOG-5.0-29 b/usr/share/doc/scanistry/CHANGELOG-5.0-29
+new file mode 100644
+index 0000000..173a381
+--- /dev/null
++++ b/usr/share/doc/scanistry/CHANGELOG-5.0-29
+@@ -0,0 +1,35 @@
++Scanistry 5.0-29
++
++Fixes from a VM attack test of 5.0-28 (62 attacks: the service account, an ordinary local user, a stolen dashboard
++token and outside addresses). Everything else held. No setting, API key or password in scanistry.conf is touched,
++and scanistry.conf is not replaced (it is a conffile). No new package is needed.
++
++AIDE report: changes to important files were called "explained" (fixed)
++- The report explains a changed file when the setup script of a package updated since the last snapshot writes it.
++  It looked for the file's whole path anywhere in the script, or for its folder anywhere and its name as a word
++  anywhere. Scanistry's own postinst mentions "/" and "/etc" and words such as root, profile, passwd and group, so
++  after any Scanistry install or update a change to /etc/profile (read at every login), /etc/passwd, /etc/group,
++  /root or a top-level folder (/etc, /usr, /bin, /boot) was shown as information, "nothing to fix", instead of a
++  warning.
++- Now the path must appear as a path of its own (/etc/profile.d is not /etc/profile) or as the folder of a longer
++  path the script names; folder plus name counts only below the top level (/etc/apparmor.d, not / or /etc); and a
++  setup script never explains the account database, the top-level folders, /etc/profile, /etc/bash.bashrc,
++  /etc/environment, /etc/ld.so.preload, /etc/sudoers, /etc/crontab, /etc/rc.local, /etc/security/pam_env.conf,
++  /etc/login.defs or /etc/securetty. The account database keeps its own explanation from the system log.
++- This also made 2 checks of tests/test_broker_rules.py fail on any machine with Scanistry installed.
++
++Dashboard: a local user could keep it from answering (fixed)
++- The dashboard has 32 worker slots. Any local user could open idle connections to 127.0.0.1 and send nothing:
++  each one held a slot for 30 seconds, and new connections, the owner's included, were closed at once.
++- When every slot is taken, a new connection now frees the slot of the oldest connection that has sent nothing
++  for at least a second. A real client sends its request within milliseconds, so it is never the one dropped.
++  In the test the owner is answered within 3 seconds with 80 idle connections open and more arriving.
++
++Tests
++- tests/test_broker_rules.py: "deny a /8" used 10.0.0.0/8, which is on the own network and has been refused since
++  5.0-20 (correctly). It now blocks a public /8 and checks that 10.0.0.0/8 is refused.
++- tests/test_aide_505.py loads the two new names it needs.
++- New: tests/test_5029.py. 16 of its 40 checks fail on 5.0-28.
++
++Upgrading: sudo apt install ./scanistry_5.0-29_amd64.deb
++- The service restarts once.
+diff --git a/usr/share/doc/scanistry/README.md b/usr/share/doc/scanistry/README.md
+index 510c8e4..27d7165 100644
+--- a/usr/share/doc/scanistry/README.md
++++ b/usr/share/doc/scanistry/README.md
+@@ -4,9 +4,10 @@ Scanistry is a local host-security controller for 24/7 background operation. It
+ installs as the native Qt6 desktop build on Debian 12 and 13, Ubuntu 24.04 LTS, 26.04 LTS and 26.10,
+ Linux Mint 22, and LMDE 6 and 7 (amd64).
+ 
+-Release status (5.0-28): a security release after a source audit. It closes a way from the unprivileged service
+-account to root at the next package upgrade, and fixes monitoring that stopped when the clock was set back, AIDE
+-checks any user could hold off, and alerts missed at a log rotation (see CHANGELOG-5.0-28).
++Release status (5.0-29): fixes from a VM attack test of 5.0-28. The AIDE report no longer calls changes to
++/etc/profile, /etc/passwd, /etc/group, /root and the other top-level folders "explained" after a Scanistry update,
++and a local user can no longer keep the dashboard from answering by opening idle connections (see CHANGELOG-5.0-29).
++5.0-28 closed a way from the unprivileged service account to root at the next package upgrade (CHANGELOG-5.0-28).
+ 
+ 5.0-27: a security fix. A local user could make the root quarantine helper move a system file by
+ swapping a folder in their home for a symbolic link while ClamAV scanned it; the helper now refuses a path that
+diff --git a/usr/share/doc/scanistry/changelog.Debian.gz b/usr/share/doc/scanistry/changelog.Debian.gz
+index f9d2fd42d3f2769a9d02293b23f0c66f1b35e70f..29df736571c35a664206566e9ef0b83c0d2e4493 100644
+GIT binary patch
+literal 727
+zcmV;|0x10-iwFn+00002|6^!jZf9j|Z)Yw<WnyVzZUCiJZEw>s5dPj@aoQI;Sd*;M
+zpe-+A+QvXa8`6;YI9=>ZW9rzJ?X=6k=j?RdKzxF>s#^Jc_uTW6Ake4~{Q%RmqMFT@
+z$IzP)vDWk!dcP(khW8yw)pwH#z)Lv)a(M-wob_=92oA*t*93uL?;r@TTm*V>8kGrr
+zE?P8vY>ggZ*OCDh!C*&$n*qd@pi!D&YCRV>R!j0wleW8j7OewKThf3=9;#o2+~T-^
+zi`+eMU2a!W6s7Yv6`kz=VF)|9|FibCcl_I18xI|M#%!E1jt{USPr08!tx3Ysejk!Y
+zfK6nCXa=}DFsBk>S_ALUJBg8s%+w`@wzlYH;z?U>27Tbm){#+W4NCIj!Wu&&D$8sc
+z%VoTehYgVn8J*o3@)=CyZO7E4n`lD9C}EmQ7<Gsccxe-#H3Stvdg~k)X6l<>>*Eny
+z<Qw<3w;S^JzSk5AH>~o&asf4i-Q<!4IH~CRS}OrQYdJlwiu~qMHR|Z8;Y!IEj3CHH
+zs#u;I+T}K(%=6Bw`I6_12+o<X(Hvm~WgmPQTJ%&(E6VUlZF%we{O0=V>+SVybZ5aP
+zoXwtb|IOQ<ye_;8geG?E9CNySbNX@Jq0)u0-3Ndl#0IFAa7hB@)%-Pot*Z2aR~5e|
+zlki6f7JmyttJdupfeUQ|F)KS9MpY7Ttn60t@+gGuS%+w0v{}r@h92S}EWKNMl%vO{
+z&W4yAl<dd8Pb>~yZ4=*GnN47OLAga=YE?fmv)A#HdVtOv6|K+4$nH$@MAncUz`=x?
+z=bnto6)g$w*^-uEn+ECuFyr9ZFsLpki!F~z($Pr{$zAW2z=(jFd<@X3khJE-lC9Ug
+zX2j&T|Il?&z-^AcCry|<*W#8Q9}&u@7{K99ehB1vc={(peDC@3P%WMeQO$od#4k)9
+JB`*~P002w1XXpR`
+
+literal 381
+zcmV-@0fPP?iwFP!0000214WVDZrd;nh41qe2fb>y#C8L0?YbW<XuEE}uomcEfR<^S
+zizEh;oYZeWBEdR=SK`n44w)TA$tBG=e^)iD_4Ng&m<zR@KVnJ)M>l^SWf&I=;0<oQ
+zW(MIvGy0?fWn^SddvW&doKCTzD3WRcm18>cOTmuZmIlVO8xnPF!+`Uh<|3wsUcJ`?
+zcgS;S)r*6dxXqA=dQYkL($@JO=|y!!`6e$28l`BGIDq=X>8R(tx-BFdS3zsKOKg7J
+z-NTLSZ05+mgZ4ez8Fb{>B{iskNWl=!NIE`Sf?|i~DT$*(AkV2}1j*S-%oxGzU^WXC
+z(Rd=-cyA&U2hKOBr=03MQsTN(_n*GL{l5A2aR2l1VRc$~g-72RdScI%*#K#O+K-u$
+z1U*E&_MjJUC6-BC*-2I_JilJ>Dd`_}1)nlgEP=ho%MVwVUxz^AE2rTL@O$DVnrqy#
+b!@60&N3*_Z8VkH_>@EHRSUPMN5CQ-ICk?m9
+
