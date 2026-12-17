@@ -22,6 +22,9 @@
 # Bot must be opped.
 # Exempt: the bot itself, any user in the bot's user file,
 #         channel ops (+o), halfops (+h), voiced users (+v).
+# Never exempt: anyone whose nick!user@host matches a user file entry flagged
+#         +d (deop) or +k (kick), globally or on that channel -- even if
+#         they are opped, halfopped or voiced.
 
 namespace eval antiflood {
     # --- settings ---
@@ -48,6 +51,17 @@ namespace eval antiflood {
 
 setudef flag antiflood
 
+# Lower case, no colour/bold codes, no invisible characters, one space between
+# words. Otherwise "spam", "\x02spam" and "s​pam" would count as different
+# lines and words, and a flooder could get past the repeat checks.
+proc antiflood::normalize {text} {
+    regsub -all {\x03(\d{1,2}(,\d{1,2})?)?} $text {} text
+    regsub -all {\x04([0-9A-Fa-f]{6}(,[0-9A-Fa-f]{6})?)?} $text {} text
+    regsub -all {[\x00-\x1f­​-‏‪-‮⁠-⁤⁦-⁩﻿]} $text {} text
+    regsub -all {\s+} [string tolower [string trim $text]] { } text
+    return $text
+}
+
 proc antiflood::check {nick uhost hand chan text} {
     variable lines; variable secs; variable repeats; variable repwin
     variable maxlen; variable wordrep; variable wordmin
@@ -55,14 +69,18 @@ proc antiflood::check {nick uhost hand chan text} {
     variable exemptvoice
     variable hist; variable done
 
-    if {![channel get $chan antiflood]} { return 0 }
+    if {![validchan $chan] || ![channel get $chan antiflood]} { return 0 }
     if {![botisop $chan]} { return 0 }
     if {[isbotnick $nick]} { return 0 }
     if {![onchan $nick $chan]} { return 0 }
-    if {$exemptusers && $hand ne "*" && $hand ne "" && [validuser $hand]} { return 0 }
-    if {$exemptops && [isop $nick $chan]} { return 0 }
-    if {$exempthalfops && [ishalfop $nick $chan]} { return 0 }
-    if {$exemptvoice && [isvoice $nick $chan]} { return 0 }
+    # +d / +k users lose every exemption below
+    set known [expr {$hand ne "*" && $hand ne "" && [validuser $hand]}]
+    if {!$known || !([matchattr $hand "d|d" $chan] || [matchattr $hand "k|k" $chan])} {
+        if {$exemptusers && $known} { return 0 }
+        if {$exemptops && [isop $nick $chan]} { return 0 }
+        if {$exempthalfops && [ishalfop $nick $chan]} { return 0 }
+        if {$exemptvoice && [isvoice $nick $chan]} { return 0 }
+    }
 
     set now [clock seconds]
     set key [string tolower "$chan,$uhost"]
@@ -70,7 +88,7 @@ proc antiflood::check {nick uhost hand chan text} {
     # already punished moments ago; queued lines still arriving
     if {[info exists done($key)] && ($now - $done($key)) < 10} { return 0 }
 
-    set norm [string tolower [string trim $text]]
+    set norm [normalize $text]
 
     # prune + append history
     set keep [list]
@@ -131,9 +149,19 @@ proc antiflood::punish {nick uhost chan why} {
     set done($key) [clock seconds]
     catch {unset hist($key)}
 
-    set mask [maskhost $uhost $banmask]
-    newchanban $chan $mask antiflood "$reason ($why)" $bantime
-    putkick $chan $nick "$reason"
+    set mask [maskhost "$nick!$uhost" $banmask]
+    # Never ban a mask that would also hit the bot, or one so wide that it
+    # hits everybody (a broken or empty host). Kick only, then.
+    if {[string match {*!*@} $mask] || [string match {*@\*} $mask] ||
+            [matchaddr $mask $::botname]} {
+        putkick $chan $nick $reason
+        putlog "antiflood: $nick!$uhost kicked on $chan ($why), not banned: $mask is too wide"
+        return
+    }
+    if {[catch {newchanban $chan $mask antiflood "$reason ($why)" $bantime} err]} {
+        putlog "antiflood: can't ban $mask on $chan: $err"
+    }
+    putkick $chan $nick $reason
     putlog "antiflood: $nick!$uhost banned on $chan ($why)"
 }
 
@@ -153,14 +181,18 @@ proc antiflood::purge {min hour day month year} {
 # actions (/me) count too
 proc antiflood::act {nick uhost hand dest key text} {
     if {![string match {[#&!+]*} $dest]} { return 0 }
-    return [check $nick $uhost $hand $dest $text]
+    check $nick $uhost $hand $dest $text
+    return 0
 }
 
 catch {unbind pubm - * antiflood::check}
 catch {unbind act  - * antiflood::act}
+catch {unbind ctcp - ACTION antiflood::act}
 catch {unbind time - * antiflood::purge}
 bind pubm - *             antiflood::check
-bind act  - *             antiflood::act
+# A channel /me is a CTCP ACTION. "act" is a partyline/botnet action with
+# different arguments, so /me floods were never counted.
+bind ctcp - ACTION        antiflood::act
 bind time - *             antiflood::purge
 
 putlog "antiflood.tcl loaded -- .chanset #chan +antiflood to enable"
