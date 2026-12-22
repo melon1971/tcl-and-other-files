@@ -1,0 +1,2 @@
+6acfb6d4ef9fd5c76a68c27de3e3621633b4184d1df463af8418ae90ea0e967a  liveworld-rpg_1.0.43_all.deb
+4289055ff8c35ed72e0d964ccf5521bf969ed6299df95498c2fb2f879318cffe  liveworld-rpg-1.0.43-source.tar.gz
