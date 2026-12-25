@@ -3,8 +3,8 @@
 Three projects in one place:
 
 - **[Eggdrop scripts](#eggdrop-scripts):** channel protection, lookups, help systems, an AI chat bot and 21 channel games for Eggdrop IRC bots. For Debian, with notes for FreeBSD.
-- **[Scanistry 0.5-3](#scanistry):** network, antivirus, browser, password and system protection for Debian 13.
-- **[LiveWorld RPG 1.0.43](#liveworld-rpg):** an offline, single-player fantasy RPG for Debian.
+- **[Scanistry] (#scanistry):** network, antivirus, browser, password and system protection for Debian 13.
+- **[LiveWorld RPG](#liveworld-rpg):** an offline, single-player fantasy RPG for Debian.
 
 | Scanistry | LiveWorld RPG |
 | --- | --- |
